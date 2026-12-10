@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Year 7 Greeks</title>
+<meta name="claude:search" content="A bright learning platform for a Year 7 Classics module on the ancient Greeks. Pupils and teachers move through topics on the gods, Athena, Medusa, Arachne, monsters, the Trojan War, the Greek alphabet, theatre, Athenian democracy and the Olympic Games, with stories, key words, discussion prompts, interactive exercises, quizzes and extension tasks. It has a full-screen teach mode for the classroom, like a set of lesson slides.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&family=Noto+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cheerful, clear classroom friend; plain teacher language.
+   IDEA: a sunny Aegean postcard — painted pottery tiles on a sea-blue and sunshine ground.
+   PICTURE: a hand-drawn bay with a temple on the hill, sun, sea and a sailing ship.
+   COLOUR and TYPE: sea blue #1667c4 leads, sunshine #ffc43d support, terracotta #e0582b accent; each topic has its own tile colour. Fredoka headings, Nunito body, Noto Sans for Greek.
+   LAYOUT: postcard hero, then a grid of topic tiles; each topic is a coloured band with tabs; teach mode is a full-screen slide view. */
+:root{color-scheme:light dark;--bg:light-dark(#fffaf0,#0f1d31);--card:light-dark(#ffffff,#182a44);--ink:light-dark(#1b2a3d,#eef3fb);--soft:light-dark(#5a6a7e,#a9b8cc);--line:light-dark(#e8e0cf,#2b4060);--sea:#1667c4;--sun:#ffc43d;--terra:#e0582b;--ok:#1f9e5a;--bad:#d23b3b;--c:#1667c4}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,'Noto Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.f{font-family:Fredoka,Nunito,'Noto Sans',sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+.gk,.gr{font-family:'Noto Sans',Nunito,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--sea);color:#fff;display:flex;align-items:center;gap:12px;padding:8px max(5vw,16px);flex-wrap:wrap}
+.top a{color:#fff;text-decoration:none}
+.brand{display:flex;align-items:center;gap:10px;font-family:Fredoka;font-weight:600;font-size:21px;margin-right:auto}
+.brand svg{width:34px;height:34px}
+.nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav a{padding:9px 14px;border-radius:999px;font-weight:800;font-size:15px}
+.nav a:hover,.nav a.on{background:rgba(255,255,255,.18)}
+.savelink{font-size:13px;opacity:.9;text-decoration:underline!important}
+.key{height:14px;background:var(--sun) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14' viewBox='0 0 28 14'%3E%3Cpath d='M0 13H12V3H6V9H9V6' fill='none' stroke='%231667c4' stroke-width='2'/%3E%3Cpath d='M14 13H26V3H20V9H23V6' fill='none' stroke='%231667c4' stroke-width='2'/%3E%3C/svg%3E") repeat-x}
+</style>
+<header class="top">
+ <a class="brand" href="#home"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 18L24 7l18 11z" fill="#ffc43d"/><rect x="8" y="19" width="32" height="3" fill="#fff"/><g fill="#fff"><rect x="10" y="23" width="4" height="15"/><rect x="18" y="23" width="4" height="15"/><rect x="26" y="23" width="4" height="15"/><rect x="34" y="23" width="4" height="15"/></g><rect x="6" y="38" width="36" height="4" fill="#ffc43d"/></svg>Year 7 Greeks</a>
+ <nav class="nav" aria-label="Main"><a href="#home" data-v="home">Topics</a><a href="#bigquiz" data-v="bigquiz">Big quiz</a><a href="#progress" data-v="progress">My progress</a></nav>
+ <a class="savelink" href="#save">How to save your work</a>
+</header>
+<div class="key"></div>
+<main id="app"><div class="band"><p>Loading the Year 7 Greeks platform…</p></div></main>
+
+<style>
+/* home */
+.hero{position:relative;background:linear-gradient(#bfe4ff,#e9f6ff 55%);overflow:hidden}
+:root[data-theme=dark] .hero{background:linear-gradient(#0d2c55,#1a3f6e)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hero{background:linear-gradient(#0d2c55,#1a3f6e)}}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:24px;align-items:center}
+.hero h1{font-size:clamp(34px,5vw,54px);color:#0e3f80}
+:root[data-theme=dark] .hero h1{color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hero h1{color:#fff}}
+.hero p{font-size:18px;max-width:34em}
+.scene{width:100%;height:auto;display:block;border-radius:22px;box-shadow:0 10px 0 rgba(14,63,128,.15)}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:999px;border:0;background:var(--c);color:#fff;font-weight:800;text-decoration:none;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.btn.ghost{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:none}
+.btn.sun{background:var(--sun);color:#1b2a3d}
+.btn.sm{min-height:40px;padding:6px 14px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.tile{position:relative;display:flex;flex-direction:column;gap:6px;background:var(--card);border-radius:22px;padding:18px 18px 16px;text-decoration:none;color:var(--ink);border:2px solid var(--line);transition:transform .15s}
+.tile:hover{transform:translateY(-3px)}
+.tile .ic{width:58px;height:58px;border-radius:18px;background:var(--c);color:#fff;display:grid;place-items:center}
+.tile .ic svg{width:36px;height:36px}
+.tile h3{font-size:22px;margin-top:6px}
+.tile p{margin:0;color:var(--soft);font-size:15px}
+.tile .meta{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:8px;font-size:14px;font-weight:800;color:var(--soft)}
+.num{position:absolute;top:14px;right:16px;font-family:Fredoka;font-size:30px;color:var(--c);opacity:.35}
+.stars{display:flex;gap:2px}.stars i{width:16px;height:16px;background:var(--line);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}.stars i.on{background:var(--sun)}
+.sec-h{font-size:30px;margin:0 0 16px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<style>
+/* topic */
+.thead{background:var(--c);color:#fff}
+.thead .wrap{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.thead .ic{width:84px;height:84px;border-radius:26px;background:rgba(255,255,255,.2);display:grid;place-items:center;flex:none}
+.thead .ic svg{width:54px;height:54px}
+.thead h1{font-size:clamp(30px,4.4vw,48px)}
+.thead .sub{font-size:19px;opacity:.95;margin:6px 0 0}
+.thead .txt{flex:1 1 320px}
+.thead .btn{background:#fff;color:var(--c)}
+.tabs{position:sticky;top:62px;z-index:10;background:var(--bg);border-bottom:2px solid var(--line)}
+.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px 0}
+.tabs button{flex:none;border:2px solid var(--line);background:var(--card);border-radius:999px;min-height:44px;padding:6px 16px;font-weight:800}
+.tabs button.on{background:var(--c);border-color:var(--c);color:#fff}
+.intro{font-size:18px;max-width:52em;margin:0 0 22px}
+.blk{margin:0 0 26px}
+.blk>h2{font-size:26px;margin:0 0 12px;color:var(--c)}
+.part{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:20px 22px;display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:20px}
+.part .pn{font-weight:800;font-size:13px;color:var(--c);letter-spacing:.02em}
+.part h3{font-size:25px;margin:2px 0 10px}
+.part ul{margin:0;padding-left:20px}.part li{margin:4px 0}
+.kw{align-self:start;background:var(--c);color:#fff;border-radius:16px;padding:14px}
+.kw small{display:block;font-weight:800;opacity:.85}
+.kw b{display:block;font-family:Fredoka;font-size:22px;margin:2px 0 4px}
+@media(max-width:700px){.tabs{position:static}}
+@media(max-width:680px){.part{grid-template-columns:minmax(0,1fr)}}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.fact{background:var(--card);border:2px solid var(--line);border-top:8px solid var(--c);border-radius:18px;padding:14px 16px}
+.fact b{display:block;font-family:Fredoka;font-size:20px;margin-bottom:4px}
+.fact p{margin:0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.two>div{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px}
+.two b{font-family:Fredoka;font-size:22px;color:var(--c)}
+.els{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:14px}
+.els>div{background:var(--c);color:#fff;border-radius:18px;padding:16px;display:flex;flex-direction:column}
+.els b{font-family:Fredoka;font-size:26px}.els em{font-style:normal;font-weight:800;margin-top:6px}
+.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;counter-reset:s}
+.steps li{counter-increment:s;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px;font-weight:700}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--c);color:#fff;font-family:Fredoka;font-size:20px;margin-bottom:8px}
+.steps li b{display:block;font-family:Fredoka;font-size:19px}
+.eq{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:14px}
+.eq span{background:var(--c);color:#fff;border-radius:18px;padding:12px 20px;text-align:center}
+.eq b{display:block;font-family:Fredoka;font-size:28px}.eq i{font-style:normal;font-weight:800}
+.eq em{font-family:Fredoka;font-size:32px;font-style:normal;color:var(--c)}
+/* gods */
+.gods{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.god{background:var(--card);border:2px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.god .gt{background:var(--c);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.god .gt h3{font-size:26px}.god .gt span{font-weight:800;font-size:14px;background:rgba(255,255,255,.22);padding:2px 10px;border-radius:999px}
+.god dl{margin:0;padding:12px 16px 16px;display:grid;gap:8px}
+.god dt{font-size:12px;font-weight:800;color:var(--soft)}
+.god dd{margin:0}
+.god .hide dd{filter:blur(6px);cursor:pointer}.god .hide dd.show,.word.hid p.show{filter:none}
+/* reading */
+.read{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:20px 22px}
+.read h3{font-size:25px;margin-bottom:10px;color:var(--c)}
+.read ol{padding-left:28px;margin:0 0 14px}.read ol li{margin:0 0 10px;padding-left:4px}
+.read ol li::marker{font-family:Fredoka;font-weight:700;color:var(--c)}
+.qs{border-top:2px dashed var(--line);padding-top:12px}
+.qrow{margin:0 0 12px}
+.qrow label{display:block;font-weight:700;margin-bottom:4px}
+.tag{display:inline-block;font-size:12px;font-weight:800;padding:2px 9px;border-radius:999px;background:var(--c);color:#fff;margin-right:6px;vertical-align:2px}
+textarea,input[type=text],select{width:100%;border:2px solid var(--line);border-radius:12px;background:var(--bg);padding:10px 12px;font-size:16px}
+textarea{min-height:70px;resize:vertical}
+.alpha{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.lt{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:10px;text-align:center}
+.lt .gr{font-size:38px;line-height:1.5;padding-bottom:4px;color:var(--c);font-weight:700}
+.lt b{display:block;font-family:Fredoka;font-size:19px}
+.lt small{color:var(--soft);font-weight:700}
+.tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.tl li{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px;position:relative}
+.tl b{display:block;font-family:Fredoka;font-size:22px;color:var(--c)}
+table.t{border-collapse:collapse;width:100%;background:var(--card);border-radius:16px;overflow:hidden}
+table.t th,table.t td{padding:10px 12px;border-bottom:2px solid var(--line);text-align:left}
+table.t thead th{background:var(--c);color:#fff;font-family:Fredoka;font-size:18px}
+.note{color:var(--soft);font-weight:700;margin-top:8px}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.word{background:var(--card);border:2px solid var(--line);border-left:10px solid var(--c);border-radius:16px;padding:12px 14px}
+.word b{font-family:Fredoka;font-size:21px;display:block}
+.word.hid p{filter:blur(6px);cursor:pointer}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 16px}
+</style>
+
+<style>
+/* exercises, think, quiz */
+.ex{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px 20px;margin:0 0 20px}
+.ex>h3{font-size:23px;margin:0 0 12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.ex .done{font-family:Nunito;font-size:14px;font-weight:800;color:var(--ok)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:10px;align-items:center;padding:6px 8px;border-radius:12px;margin:0 0 6px}
+.row.ok{background:color-mix(in srgb,var(--ok) 16%,transparent)}.row.no{background:color-mix(in srgb,var(--bad) 14%,transparent)}
+.row .l{font-weight:700}
+@media(max-width:560px){.row{grid-template-columns:minmax(0,1fr)}}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:2px solid var(--line);background:var(--bg);border-radius:999px;min-height:42px;padding:6px 14px;font-weight:700}
+.chip.on{background:var(--c);border-color:var(--c);color:#fff}
+.bank{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.bank span{background:var(--sun);color:#1b2a3d;border-radius:10px;padding:4px 10px;font-weight:800}
+.gap{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:6px 8px;border-radius:12px;margin:0 0 6px}
+.gap input{width:auto;min-width:9em;flex:0 1 12em;padding:6px 10px}
+.gap.ok{background:color-mix(in srgb,var(--ok) 16%,transparent)}.gap.no{background:color-mix(in srgb,var(--bad) 14%,transparent)}
+.ord{list-style:none;padding:0;margin:0}
+.ord li{display:flex;align-items:center;gap:8px;background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:6px 8px;margin:0 0 6px}
+.ord li span{flex:1}.ord li.ok{border-color:var(--ok)}.ord li.no{border-color:var(--bad)}
+.ib{width:40px;height:40px;border-radius:50%;border:2px solid var(--line);background:var(--card);font-weight:800;flex:none}
+.res{font-weight:800;margin-left:6px}
+.res.good{color:var(--ok)}
+.think{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px 20px;margin:0 0 18px}
+.think h3{font-size:22px;margin:0 0 8px}
+.think .help{color:var(--soft);font-weight:700;margin:0 0 10px}
+.scale{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;margin:6px 0 12px;font-weight:800}
+.scale input{width:100%;accent-color:var(--c);height:30px}
+.big{background:var(--c);color:#fff;border:0}
+.big h3{font-size:28px}
+.big ul{margin:8px 0 0;padding-left:20px;font-weight:700}
+.big .help{color:#fff;opacity:.9}
+.inbook{display:inline-block;margin-top:12px;background:#fff;color:var(--c);font-weight:800;border-radius:999px;padding:6px 14px}
+.agree{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 0;border-bottom:2px dashed var(--line)}
+@media(max-width:560px){.agree{grid-template-columns:minmax(0,1fr)}}
+.quiz{max-width:760px}
+.qcard{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:22px}
+.qcard h3{font-size:26px;margin:6px 0 16px}
+.qprog{height:12px;background:var(--line);border-radius:999px;overflow:hidden}.qprog i{display:block;height:100%;background:var(--c)}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;border:2px solid var(--line);background:var(--bg);border-radius:16px;min-height:52px;padding:10px 16px;font-weight:700;font-size:18px}
+.opt.ok{background:var(--ok);border-color:var(--ok);color:#fff}.opt.no{background:var(--bad);border-color:var(--bad);color:#fff}
+.score{font-family:Fredoka;font-size:clamp(44px,8vw,80px);color:var(--c)}
+.lenpick{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 16px}
+.ext{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.ext .fact{border-top-color:var(--sun)}
+</style>
+
+<style>
+/* tools */
+.tool{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px 20px}
+.tool h3{font-size:23px;margin:0 0 10px}
+.gout{font-size:clamp(32px,6vw,56px);color:var(--c);font-weight:700;min-height:1.3em;word-break:break-word}
+.people{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:4px;max-width:640px;margin:8px 0}
+.people svg{width:100%;height:auto}
+@media(max-width:560px){.people{grid-template-columns:repeat(10,minmax(0,1fr))}}
+.tally{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.tally>div{border-radius:20px;padding:16px;text-align:center;color:#fff}
+.tally .n{font-family:Fredoka;font-size:64px;line-height:1}
+.lotout{font-family:Fredoka;font-size:clamp(30px,5vw,48px);color:var(--c);min-height:1.2em}
+.thsvg{width:100%;max-width:560px;height:auto;display:block}
+.mname{font-family:Fredoka;font-size:clamp(30px,5vw,46px);color:var(--c)}
+/* teach mode */
+.teach{position:fixed;inset:0;z-index:100;background:var(--c);color:#fff;display:flex;flex-direction:column}
+.teach .tbar{display:flex;align-items:center;gap:10px;padding:10px 16px;font-weight:800}
+.teach .tbar span{margin-right:auto}
+.teach .tb{background:rgba(255,255,255,.2);border:0;color:#fff;border-radius:999px;min-height:44px;padding:6px 16px;font-weight:800}
+.slide{flex:1;display:grid;place-items:center;padding:2vh 4vw;overflow:auto}
+.sl{--card:#fff;--line:#e8e0cf;--bg:#fffaf0;--ink:#1b2a3d;--soft:#5a6a7e;color-scheme:light;background:#fff;color:#1b2a3d;border-radius:28px;padding:clamp(20px,4vw,48px);width:min(1150px,100%);box-shadow:0 12px 0 rgba(0,0,0,.18)}
+.sl .pn{font-weight:800;color:var(--c);font-size:clamp(14px,1.6vw,20px)}
+.sl h2{font-size:clamp(30px,4.2vw,58px);margin:4px 0 18px;color:var(--c)}
+.sl ul{font-size:clamp(19px,2.3vw,32px);line-height:1.4;padding-left:1.1em;margin:0}
+.sl li{margin:.25em 0}
+.sl p{font-size:clamp(19px,2.3vw,32px);line-height:1.4;margin:.3em 0}
+.sl .kw{display:inline-block;margin-top:18px;font-size:clamp(16px,1.8vw,24px)}
+.sl .kw b{font-size:1.3em}
+.sl .gr{font-size:clamp(90px,16vw,200px);line-height:1.35;color:var(--c);text-align:center}
+.vote{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.vote button{border:3px solid var(--c);background:#fff;color:#1b2a3d;border-radius:18px;padding:10px 18px;font-weight:800;font-size:clamp(16px,1.8vw,24px);display:flex;gap:12px;align-items:center}
+.vote button i{font-style:normal;background:var(--c);color:#fff;border-radius:999px;min-width:2em;padding:0 8px;font-family:Fredoka}
+.tdots{display:flex;gap:5px;justify-content:center;padding:10px;flex-wrap:wrap}
+.tdots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.35)}.tdots i.on{background:#fff}
+.foot{padding:28px max(5vw,16px);color:var(--soft);font-size:14px;border-top:2px solid var(--line)}
+</style>
+
+<script>
+/* Year 7 Greeks: all course content. Each topic: learn, words, think, practise, quiz, extend. */
+window.GODS = {
+  Demeter:{el:'Earth',roman:'Ceres',sym:'sheaf of wheat, torch, cornucopia',of:'the harvest, grain and the fertility of the earth',fact:"When Hades carried Persephone to the Underworld, Demeter's grief stopped the crops from growing. Her sorrow was said to bring winter."},
+  Dionysus:{el:'Earth',roman:'Bacchus',sym:'grapevine, ivy, the thyrsus (a staff)',of:'wine, the vine, theatre and celebration',fact:"He was said to be born from Zeus's thigh. He taught people how to grow vines and turn grapes into wine."},
+  Poseidon:{el:'Water',roman:'Neptune',sym:'trident, dolphin, horse',of:'the sea, earthquakes and horses',fact:"He competed with Athena to protect Athens. He made a spring appear, but the city chose Athena's olive tree."},
+  Aphrodite:{el:'Water',roman:'Venus',sym:'dove, rose, seashell',of:'love, beauty and desire',fact:'She was born from the foam of the sea and rose from the waves near the island of Cyprus.'},
+  Zeus:{el:'Air',roman:'Jupiter',sym:'thunderbolt, eagle, oak tree',of:'the sky, thunder and lightning; king of the gods',fact:'He ruled all the gods from the top of Mount Olympus and hurled thunderbolts down when he was angry.'},
+  Hera:{el:'Air',roman:'Juno',sym:'peacock, crown, pomegranate',of:'marriage, women and family; queen of the gods',fact:'She was the wife of Zeus and queen of the gods, well known for her jealousy and fierce temper.'},
+  Hermes:{el:'Air',roman:'Mercury',sym:'winged sandals, winged helmet, caduceus',of:'messengers, travel, trade and thieves',fact:'With his winged sandals he was the fastest god, carrying messages between the gods and mortals.'},
+  Hephaestus:{el:'Fire',roman:'Vulcan',sym:'hammer, anvil, tongs',of:'fire, the forge, blacksmiths and metalwork',fact:'The smith of the gods, he made their armour and weapons at a forge beneath a volcano. Thrown from Mount Olympus as a baby, he walked with a limp ever after.'},
+  Apollo:{el:'Fire',roman:'Apollo',sym:'lyre, laurel wreath, bow and arrows',of:'light, the sun, music, poetry and prophecy',fact:'People travelled from across Greece to hear the prophecies of his oracle at Delphi. He and Artemis were twin brother and sister.'},
+  Hestia:{el:'Fire',roman:'Vesta',sym:'the hearth, a burning flame',of:'the hearth, the home and the sacred flame',fact:'The gentlest of the gods, she guarded the fire of every home and city. In Rome her priestesses, the Vestal Virgins, kept her flame always alight.'},
+  Athena:{el:'Wisdom',roman:'Minerva',sym:'owl, olive tree, helmet, spear',of:'wisdom, warfare and strategy, and crafts',fact:'She sprang fully grown and armoured from the head of Zeus. She won the city of Athens by giving its people the first olive tree.'},
+  Ares:{el:'War',roman:'Mars',sym:'spear, helmet, shield',of:'war, battle and bloodshed',fact:'The fierce and violent god of war, he loved fighting for its own sake. Even the other gods disliked his cruelty.'},
+  Artemis:{el:'The hunt',roman:'Diana',sym:'bow and arrows, the crescent moon, the deer',of:'the hunt, wild animals and the moon',fact:'Twin sister of Apollo, she roamed the forests hunting with her silver bow, and swore that she would never marry.'},
+  Hades:{el:'Underworld',roman:'Pluto',sym:'the bident, the helm of invisibility, Cerberus',of:'the Underworld, the dead and hidden riches',fact:'He ruled the land of the dead below the earth. He carried Persephone down to be his queen, and his helm could make him invisible.'}
+};
+window.LETTERS = [
+ ['Α','α','alpha','a','a'],['Β','β','beta','b','b'],['Γ','γ','gamma','g','g'],['Δ','δ','delta','d','d'],['Ε','ε','epsilon','e','e'],['Ζ','ζ','zeta','z','z'],['Η','η','eta','air','ē'],['Θ','θ','theta','th','th'],['Ι','ι','iota','i or ee','i'],['Κ','κ','kappa','k','k'],['Λ','λ','lambda','l','l'],['Μ','μ','mu','m','m'],['Ν','ν','nu','n','n'],['Ξ','ξ','xi','ks','x'],['Ο','ο','omicron','o','o'],['Π','π','pi','p','p'],['Ρ','ρ','rho','r','r'],['Σ','σ ς','sigma','s','s'],['Τ','τ','tau','t','t'],['Υ','υ','upsilon','oo','u or y'],['Φ','φ','phi','f','ph'],['Χ','χ','chi','kh','ch'],['Ψ','ψ','psi','ps','ps'],['Ω','ω','omega','oh','ō']
+];
+
+window.TOPICS = [
+/* ---------------- 1 GODS PART ONE ---------------- */
+{id:'gods-1',title:'The Greek gods: part one',sub:'Earth, water and air',when:'September',icon:'bolt',col:'#2f7fd6',
+ intro:'The Olympian gods each ruled over a part of the world. In part one we meet them in three groups, each linked to an element: earth, water and air.',
+ learn:[
+  {t:'html',h:'How we meet the gods',html:'<div class="els"><div><b>Earth</b><span>Gods of the growing earth</span><em>Demeter, Dionysus</em></div><div><b>Water</b><span>Gods born of the sea</span><em>Poseidon, Aphrodite</em></div><div><b>Air</b><span>Gods of the sky and heavens</span><em>Zeus, Hera, Hermes</em></div></div><p>For each god, learn four things: their <b>Roman name</b>, what they were <b>god or goddess of</b>, their <b>symbols</b>, and <b>one key fact or myth</b>.</p>'},
+  {t:'gods',names:['Demeter','Dionysus','Poseidon','Aphrodite','Zeus','Hera','Hermes']}
+ ],
+ words:[['Olympians','the twelve great gods who lived on Mount Olympus'],['Mount Olympus','the highest mountain in Greece, home of the gods'],['symbol','an object that stands for a god and helps us recognise them in art'],['Roman name','the name the Romans gave to the same god'],['cornucopia','a horn overflowing with food: a symbol of plenty'],['trident','a three-pronged spear carried by Poseidon'],['thyrsus','a staff topped with a pine cone, carried by Dionysus'],['caduceus','a staff with two snakes wound round it, carried by Hermes'],['immortal','someone who can never die']],
+ think:[
+  {k:'q',q:'Which god or goddess would you most want on your side, and why?'},
+  {k:'q',q:'Poseidon and Aphrodite are both linked to water. How are their powers different?'},
+  {k:'q',q:'Choose one god or goddess and explain why their element suits them.'}
+ ],
+ practise:[
+  {type:'match',h:'Greek and Roman names',pairs:[['Demeter','Ceres'],['Dionysus','Bacchus'],['Poseidon','Neptune'],['Aphrodite','Venus'],['Zeus','Jupiter'],['Hera','Juno'],['Hermes','Mercury']]},
+  {type:'sort',h:'Sort the gods into their elements',cats:['Earth','Water','Air'],items:[['Demeter',0],['Dionysus',0],['Poseidon',1],['Aphrodite',1],['Zeus',2],['Hera',2],['Hermes',2]]},
+  {type:'match',h:'Whose symbol is it?',pairs:[['thunderbolt','Zeus'],['peacock','Hera'],['winged sandals','Hermes'],['trident','Poseidon'],['dove','Aphrodite'],['sheaf of wheat','Demeter'],['grapevine','Dionysus']]},
+  {type:'gap',h:'Fill in the gaps',bank:['Persephone','foam','thigh','Olympus','messages','olive tree'],items:[['Zeus ruled the gods from the top of Mount ___.','Olympus'],["Dionysus was said to be born from Zeus's ___.",'thigh'],['Aphrodite was born from the ___ of the sea.','foam'],["Demeter's grief for ___ stopped the crops growing.",'Persephone'],["Athens chose Athena's ___ over Poseidon's spring.",'olive tree'],['Hermes carried ___ between the gods and mortals.','messages']]},
+  {type:'write',h:'My god fact file',qs:['Choose one god from part one. Write their Greek name, Roman name and what they were god of.','Draw or describe how an artist would show this god. Which symbols would you include?','Retell their key myth in three sentences.']}
+ ],
+ quiz:{gods:['Demeter','Dionysus','Poseidon','Aphrodite','Zeus','Hera','Hermes'],q:[
+  ['Where did the Olympian gods live?','Mount Olympus','Mount Etna','Athens','Delphi'],
+  ['Which element links Zeus, Hera and Hermes?','Air','Earth','Water','Fire'],
+  ['Which god was born from the thigh of Zeus?','Dionysus','Hermes','Apollo','Ares'],
+  ['Near which island did Aphrodite rise from the waves?','Cyprus','Crete','Ithaca','Sicily'],
+  ["Why did Demeter's sorrow bring winter?",'Hades had taken her daughter Persephone','Zeus had banished her','Her crops had been burned','Poseidon flooded her fields'],
+  ['Which god was the fastest, carrying messages?','Hermes','Ares','Hera','Demeter']]},
+ extend:[
+  {h:'Persephone and the seasons',p:'Find out the full myth of Persephone and Demeter. Why did Persephone have to spend part of every year in the Underworld? How does the myth explain the seasons? Write five sentences.'},
+  {h:'Gods in our language',p:'Many English words come from gods: cereal (Ceres), volcano (Vulcan), mercury, Jupiter, panic (Pan). Find three more and explain each one.'},
+  {h:'Design a temple',p:'Choose one god from part one and design a temple for them. Decorate it with their symbols. Label your drawing.'}
+ ]},
+
+/* ---------------- 2 GODS PART TWO ---------------- */
+{id:'gods-2',title:'The Greek gods: part two',sub:'Fire, and the gods beyond the elements',when:'September',icon:'flame',col:'#e0582b',
+ intro:'We have met the gods of earth, water and air. Now we meet the last of the great gods: the gods of fire, and those whose powers belong to no single element.',
+ learn:[
+  {t:'html',h:'The last of the gods',html:'<div class="els"><div><b>Fire</b><span>Gods of fire and flame</span><em>Hephaestus, Apollo, Hestia</em></div><div><b>Beyond the elements</b><span>War, wisdom, the hunt, the Underworld</span><em>Athena, Ares, Artemis, Hades</em></div></div>'},
+  {t:'gods',names:['Hephaestus','Apollo','Hestia','Athena','Ares','Artemis','Hades']},
+  {t:'facts',h:'Homework: the gods test',items:[['What to learn','For all fourteen gods: the Roman name, one thing they were god of, and one symbol.'],['How the test works','Section A: match fourteen Greek names to their Roman names. Section B: six questions on responsibilities and symbols. Total 20 marks.'],['Bonus question','Which god was born from Zeus’s thigh? Practise with the quiz on this page and the big quiz on the home page.']]}
+ ],
+ words:[['forge','a workshop with a very hot fire where metal is shaped'],['anvil','a heavy iron block on which a smith hammers metal'],['oracle','a place where a god answers questions about the future, such as Delphi'],['hearth','the fireplace at the centre of a home'],['Vestal Virgins','the Roman priestesses who kept Vesta’s flame alight'],['bident','a two-pronged spear carried by Hades'],['Cerberus','the three-headed dog that guarded the Underworld'],['Underworld','the land of the dead, below the earth']],
+ think:[
+  {k:'q',q:'Athena and Ares are both linked to war. How is the way each of them fights different?'},
+  {k:'q',q:'Fire can help people or destroy them. Choose one of the fire gods and explain how their fire helps people.'},
+  {k:'q',q:'Which of these gods would you least want to anger, and why?'}
+ ],
+ practise:[
+  {type:'match',h:'Greek and Roman names',pairs:[['Hephaestus','Vulcan'],['Apollo','Apollo'],['Hestia','Vesta'],['Athena','Minerva'],['Ares','Mars'],['Artemis','Diana'],['Hades','Pluto']]},
+  {type:'match',h:'All fourteen gods: Roman names',pairs:Object.keys({Demeter:1,Dionysus:1,Poseidon:1,Aphrodite:1,Zeus:1,Hera:1,Hermes:1,Hephaestus:1,Apollo:1,Hestia:1,Athena:1,Ares:1,Artemis:1,Hades:1}).map(function(g){return [g,null]})},
+  {type:'match',h:'Whose symbol is it?',pairs:[['owl','Athena'],['lyre','Apollo'],['anvil','Hephaestus'],['crescent moon','Artemis'],['helm of invisibility','Hades'],['the hearth','Hestia'],['spear and shield (the war god)','Ares']]},
+  {type:'tf',h:'True or false?',items:[['Apollo and Artemis were twins.',true],['Hephaestus was thrown from Mount Olympus as a baby.',true],['Ares was the most popular god among the other gods.',false],['Hestia was the gentlest of the gods.',true],['Artemis married Apollo.',false],['Hades ruled the land of the dead.',true]]},
+  {type:'write',h:'Test practice: Section B style',qs:['Give one symbol of Zeus.','Give one responsibility of Poseidon.','Give one responsibility of Athena.','Give one responsibility of Demeter.','Give one symbol of Apollo.','Give one symbol of Ares.']}
+ ],
+ quiz:{gods:['Hephaestus','Apollo','Hestia','Athena','Ares','Artemis','Hades','Demeter','Dionysus','Poseidon','Aphrodite','Zeus','Hera','Hermes'],q:[
+  ['Where did people go to hear the prophecies of Apollo?','Delphi','Olympia','Sparta','Troy'],
+  ['Who kept the flame of Vesta alight in Rome?','The Vestal Virgins','The Muses','The Graeae','The nymphs'],
+  ['From where was Athena born?','The head of Zeus','The foam of the sea','The thigh of Zeus','An egg'],
+  ['Where was the forge of Hephaestus?','Beneath a volcano','On Mount Olympus','At the bottom of the sea','In the Underworld'],
+  ['Which god did even the other gods dislike for his cruelty?','Ares','Hermes','Apollo','Hephaestus'],
+  ['What could the helm of Hades do?','Make him invisible','Turn people to stone','Let him fly','Make him immortal']]},
+ extend:[
+  {h:'Pick a fight',p:'Choose two gods and imagine a contest between them. Who would win, and why? Use their powers and symbols as evidence.'},
+  {h:'The twelve Olympians',p:'Hades lived in the Underworld, so he is not always counted as one of the twelve Olympians. Find out which god sometimes takes Hestia’s place among the twelve, and why.'},
+  {h:'Gods in space',p:'Many planets and moons are named after Roman gods. List the planets and match each to its Greek god.'}
+ ]},
+
+/* ---------------- 3 ATHENA ---------------- */
+{id:'athena',title:'Athena',sub:'Her strange birth and her city',when:'September',icon:'owl',col:'#5b6bd6',
+ intro:'Athena was born in the strangest way of all the gods. Read how she came into the world, what she was goddess of, and how she won the city of Athens.',
+ learn:[
+  {t:'part',n:1,of:6,h:'Zeus and Metis',b:['Before he married Hera, Zeus was married to the goddess Metis.','Metis did not want to marry him. She turned into a fish and swam away, but Zeus became a fish too.','She turned into an eagle and flew away, but Zeus became an eagle too.','At last she agreed to marry him, and soon she was expecting a child.'],kw:['shape-shifting','changing your body into a different form']},
+  {t:'part',n:2,of:6,h:'A visit to Delphi',b:['Zeus was desperate to know about his first child, so he went to Delphi.','At Delphi, strange gases rose from a crack in the earth. A priestess breathed them in and saw the future.','She said the first child would be a girl, gifted and wise.','But a second child would be a son who would overthrow Zeus, just as Zeus had overthrown his father Cronus.'],kw:['prophecy','a message from the gods about the future']},
+  {t:'part',n:3,of:6,h:'A deadly game',b:['Zeus went to find Metis by Lake Tritonis in Libya.','He suggested they play their old shape-changing game again.','They raced as swans, horses, dolphins and kingfishers.','When Metis turned into a tiny fly, Zeus swallowed her in one gulp.'],kw:['trick','a clever plan to fool someone']},
+  {t:'part',n:4,of:6,h:'Born from a headache',b:['Soon Zeus had terrible headaches that would not stop.','He sent for Hephaestus, the blacksmith of the gods.','Zeus told him to make a hole in his head with his hammer.','Out sprang Athena, fully grown, with grey eyes, golden armour and a spear.'],kw:['Hephaestus','the blacksmith god, who made the gods’ weapons']},
+  {t:'part',n:5,of:6,h:'The goddess Athena',b:['Born from Zeus’s head, she was goddess of wisdom and careful planning. Her bird was the owl.','Born in armour, she was also a goddess of war: of strategy and courage, not cruelty.','She was a skilled weaver, and she invented the aulos, a kind of pipe. She threw it away when she saw how silly her puffed-out cheeks looked.','She asked Zeus to let her stay unmarried for ever, and he agreed.'],kw:['strategy','a careful plan to win a battle or reach a goal']},
+  {t:'part',n:6,of:6,h:'The contest for Athens',b:['Athena and her uncle Poseidon both wanted the city of Athens.','Each would give the city a gift. The most useful gift would win.','Poseidon struck the Acropolis with his trident. A spring appeared, but its water was salty.','Athena planted an olive tree. Olives gave food, oil for lamps and even a kind of soap. Athena won the city.'],kw:['Acropolis','the rocky hill in the middle of Athens, where her temple stood']}
+ ],
+ words:[['Metis','Zeus’s first wife, the mother of Athena'],['Delphi','a town in the mountains of Greece, home of a famous oracle'],['oracle','a priestess who answered questions about the future'],['Acropolis','the rocky hill in the centre of Athens'],['aulos','a double pipe, like an oboe, invented by Athena'],['Parthenon','Athena’s great temple on the Acropolis']],
+ think:[
+  {k:'q',q:'Was Zeus right to swallow Metis? Explain your answer.'},
+  {k:'q',q:'Why do you think the Greeks said Athena was born from Zeus’s head, and not in the usual way?'},
+  {k:'pick',q:'Which gift was more useful to the people of Athens?',opts:['Poseidon’s salt spring','Athena’s olive tree']},
+  {k:'q',q:'What evidence is there in the story that Athena cared about how she looked?'}
+ ],
+ practise:[
+  {type:'order',h:'Put the story of Athena’s birth in order',items:['Metis tries to escape by turning into a fish and an eagle.','Zeus visits the priestess at Delphi.','The priestess warns that a son will overthrow Zeus.','Zeus swallows Metis when she turns into a fly.','Zeus suffers terrible headaches.','Hephaestus strikes Zeus’s head with his hammer.','Athena springs out in golden armour.']},
+  {type:'write',h:'The strange birth of Athena',qs:['Who was Zeus’s first wife?','In what ways did she try to avoid marrying him?','What was special about Delphi? Why did Zeus go there?','What message did Zeus receive?','Why was Zeus especially worried about this message?','Explain how Zeus tricked Metis.','Why did Zeus send for Hephaestus?','Explain how Athena was born.']},
+  {type:'write',h:'The goddess Athena',qs:['What things was Athena the goddess of?','How can you recognise pictures of Athena?','What evidence is there that Athena was rather vain?','Explain how Athena came to be the guardian of the city of Athens.','What were Athena’s main symbols?']}
+ ],
+ quiz:{q:[
+  ['Who was Athena’s mother?','Metis','Hera','Leto','Thetis'],
+  ['What did Metis turn into when Zeus swallowed her?','A fly','A fish','An eagle','A swan'],
+  ['Which god opened Zeus’s head with a hammer?','Hephaestus','Ares','Hermes','Apollo'],
+  ['What did the priestess at Delphi warn Zeus about?','A son of Metis would overthrow him','Hera would leave him','Athens would fall','He would lose his thunderbolts'],
+  ['What was Athena wearing when she was born?','Golden armour','A white robe','A crown of olive leaves','Nothing at all'],
+  ['What was wrong with Poseidon’s gift to Athens?','The water was salty','It dried up','It flooded the city','It was poisonous'],
+  ['Why did Athena throw away the aulos?','It made her face look silly','It was broken','Hermes stole it','It was too quiet'],
+  ['Which bird was Athena’s symbol?','The owl','The eagle','The peacock','The dove']]},
+ extend:[
+  {h:'The Parthenon',p:'Find out about the Parthenon, Athena’s temple on the Acropolis. When was it built? What stood inside it? What happened to its sculptures?'},
+  {h:'Athena in other myths',p:'Athena helps many heroes. Find out how she helped Odysseus or Perseus, and write a short paragraph.'}
+ ]},
+
+/* ---------------- 5 ARACHNE ---------------- */
+{id:'arachne',title:'The myth of Arachne',sub:'Pride, punishment and the patterns of Greek myth',when:'September',icon:'web',col:'#8a5cc7',
+ intro:'Retell the myth of Arachne and Athena, judge the choices both of them made, explain why the Greeks told it, and compare it with Athena\u2019s contest with Poseidon for Athens.',
+ learn:[
+  {t:'facts',h:'Meet the characters',items:[['Arachne','A young woman famous for her weaving'],['Idmon','Arachne’s father, who dyed wool purple'],['Athena','Goddess of wisdom, war and crafts'],['The nymphs','Nature spirits who came to watch Arachne weave']]},
+  {t:'part',n:1,of:6,h:'The girl from Lydia',b:['Arachne, a poor girl from Lydia, was famous for her beautiful weaving.','Her father Idmon dyed wool purple. Her family was not rich or noble.','Nymphs came from the woods and rivers just to watch her work.','People said she must have been taught by Athena herself.'],kw:['loom','a wooden frame used for weaving cloth']},
+  {t:'part',n:2,of:6,h:'A dangerous boast',b:['Arachne was offended. She said no one had taught her, not even a goddess.','“Let Athena come and compete with me,” she said.','“If I lose, she can do whatever she likes to me.”','The gods were listening.'],kw:['hubris','too much pride, especially against the gods']},
+  {t:'part',n:3,of:6,h:'A warning in disguise',b:['Athena visits Arachne disguised as an old woman with grey hair and a walking stick.','“Be the best of all mortals,” she says, “but ask the goddess to forgive you.”','Arachne scorns her: “Keep your advice for your own daughters!”','Athena throws off her disguise. Everyone bows, but Arachne does not back down.'],kw:['disguise','a change of appearance to hide who you are']},
+  {t:'part',n:4,of:6,h:'The contest',b:['The two set up their looms side by side and weave at astonishing speed.','Athena weaves the twelve Olympians in glory, and mortals punished for challenging the gods.','Arachne weaves the gods behaving badly: using disguises to trick and carry off mortals.','Her work is flawless. Not even Athena can find a single mistake in it.'],kw:['tapestry','a picture woven into cloth']},
+  {t:'part',n:5,of:6,h:'Athena’s anger',b:['Athena is furious: Arachne’s work is perfect, and it insults the gods.','She tears the tapestry to pieces.','She strikes Arachne on the head with her wooden shuttle.','Arachne is overcome with shame and despair.'],kw:['shuttle','the tool that carries thread across a loom']},
+  {t:'part',n:6,of:6,h:'The first spider',b:['Athena says: “Live, wicked girl, but hang forever, you and all your children.”','She sprinkles Arachne with a magic potion. Her hair falls out and her head shrinks.','Her fingers become thin legs, and her body becomes tiny.','Arachne becomes a spider, still spinning and weaving to this day.'],kw:['arachnid','the scientific name for spiders, from Arachne']},
+  {t:'html',h:'Two tapestries',html:'<div class="two"><div><b>Athena’s tapestry</b><p>The twelve Olympians in glory. Her win over Poseidon for Athens. Mortals punished by the gods.</p></div><div><b>Arachne’s tapestry</b><p>The gods in disguise, tricking mortals. Zeus as a bull, carrying off Europa. More gods behaving badly.</p></div></div>'},
+  {t:'facts',h:'Why did the Greeks tell this myth?',items:[['To entertain','A contest, a goddess in disguise and a shocking transformation made a memorable story.'],['To explain the world','It explains why spiders spin webs and hang from threads.'],['To teach values','Be humble, listen to warnings and never challenge the gods.'],['To honour weaving','Weaving was an important and respected skill for Greek women, and Athena was its goddess. In Athens, women wove a new robe for her statue every year.']]},
+  {t:'html',h:'Have we seen this before? Two contests',html:'<div class="two"><div><b>Athena and Poseidon</b><p>Athena and Poseidon both want the city of Athens. Each gives a gift, and the people choose the most useful. Athena wins with her olive tree.</p></div><div><b>Athena and Arachne</b><p>A mortal challenges Athena to a weaving contest. Arachne\u2019s work is perfect, but Athena destroys it and turns her into a spider.</p></div></div>'},
+  {t:'facts',h:'Patterns in Greek myth',items:[['Pride is punished by the gods','Also in: Niobe, who boasted that she had more children than the goddess Leto'],['A god in disguise tests a mortal','Also in: Zeus and Hermes visit Baucis and Philemon'],['A mortal challenges a god to a contest','Also in: Marsyas challenges Apollo to a music contest'],['A person is transformed','Also in: Daphne, turned into a laurel tree; Actaeon, turned into a stag'],['A myth that explains nature','Also in: Persephone and the seasons; Narcissus and the flower'],['The gods protect their honour','Also in: Athena and Poseidon fighting over Athens']]},
+  {t:'html',h:'The pride pattern',html:'<ol class="steps"><li>A mortal has a great gift</li><li>Boasts or challenges a god</li><li>Receives a warning</li><li>Refuses to back down</li><li>Is punished or transformed</li></ol>'}
+ ],
+ words:[['loom','a wooden frame used for weaving cloth'],['hubris','too much pride, especially against the gods'],['disguise','a change of appearance to hide who you are'],['tapestry','a picture woven into cloth'],['shuttle','the tool that carries thread across a loom'],['arachnid','the scientific name for spiders, from Arachne'],['Lydia','a region in what is now western Turkey'],['transformation','a complete change of shape']],
+ think:[
+  {k:'scale',q:'Arachne: too proud, or in the right?',l:'Too proud',r:'In the right',help:'Arachne worked hard for her skill. Is it wrong to take credit for your own talent? Was it wrong to challenge a goddess?'},
+  {k:'q',q:'Two tapestries: what message is each weaver sending? Whose is braver?'},
+  {k:'scale',q:'Athena: mercy or punishment? Did Athena win the contest?',l:'Mercy',r:'Punishment',help:'Athena lets Arachne live and keep weaving forever. But she destroyed perfect work and struck Arachne first.'},
+  {k:'pick',q:'The turning point: at which moment could Arachne no longer be saved?',opts:['The girl from Lydia','A dangerous boast','A warning in disguise','The contest','Athena’s anger','The first spider']},
+  {k:'agree',q:'Who is in the wrong? Agree or disagree?',items:['Arachne was foolish to ignore the warning.','Athena punished Arachne because she lost, not because Arachne boasted.','Arachne was brave to show the gods behaving badly.']},
+  {k:'pick',q:'What can we learn? Choose the most important lesson.',opts:['Pride comes before a fall.','Talent alone does not keep you safe.','Listen to warnings.','Winning is not the same as being right.','The powerful do not like being criticised.']},
+  {k:'q',q:'Athena\u2019s contest with Poseidon and her contest with Arachne: what do these two stories suggest about Athena?'},
+  {k:'big',q:'“Arachne deserved her punishment.” How far do you agree?',starters:['I agree / disagree because...','However, some people might argue...','Overall, I think...'],help:'Think about: the boast, the warning, the tapestries and what you know about Athena.'}
+ ],
+ practise:[
+  {type:'order',h:'Put the story in order',items:['Arachne becomes famous for her weaving.','Arachne says she was taught by no one, not even a goddess.','Athena visits her disguised as an old woman.','Athena throws off her disguise.','The two weave their tapestries side by side.','Athena tears Arachne’s tapestry to pieces.','Arachne is turned into a spider.']},
+  {type:'sort',h:'Whose tapestry showed this?',cats:['Athena','Arachne'],items:[['The twelve Olympians in glory',0],['Zeus as a bull carrying off Europa',1],['The contest with Poseidon for Athens',0],['Gods in disguise tricking mortals',1],['Mortals punished for challenging the gods',0]]},
+  {type:'sort',h:'The contest for Athens or the contest with Arachne?',cats:['Contest for Athens','Contest with Arachne','Both'],items:[['Her rival is Poseidon',0],['Her rival is a mortal',1],['An olive tree',0],['A tapestry',1],['Athena is the goddess involved',2],['The rival is turned into a spider',1],['Athena\u2019s honour is at stake',2]]},
+  {type:'write',h:'Test the pride pattern',qs:['Check Arachne against all five steps of the pride pattern. Give one detail for each step.','Choose Niobe or Marsyas. Which steps of the pattern fit their story?','Why do you think this pattern mattered so much to the Greeks?']},
+  {type:'write',h:'Exit ticket: 3, 2, 1',qs:['Three things you learned about the myth','Two links to other myths','One question you still have']}
+ ],
+ quiz:{q:[
+  ['Where did Arachne come from?','Lydia','Athens','Sparta','Crete'],
+  ['What was Arachne famous for?','Weaving','Singing','Running','Pottery'],
+  ['How did Athena first visit Arachne?','Disguised as an old woman','As an owl','In a dream','In golden armour'],
+  ['What did Arachne weave?','The gods behaving badly','The twelve Olympians in glory','The city of Athens','Her own family'],
+  ['What did Athena find wrong with Arachne’s tapestry?','No mistakes at all','The colours were dull','It was unfinished','It was too small'],
+  ['What did Athena strike Arachne with?','Her shuttle','Her spear','Her shield','A thunderbolt'],
+  ['What is an arachnid?','A spider','A loom','A Gorgon','A tapestry'],
+  ['Which other mortal challenged a god to a contest of skill?','Marsyas','Perseus','Dictys','Idmon'],
+  ['What did Arachne’s father do?','Dyed wool purple','Made swords','Fished','Ruled Lydia'],
+  ['What does hubris mean?','Too much pride against the gods','A woven picture','A disguise','A spider']]},
+ extend:[
+  {h:'Niobe',p:'Find out the myth of Niobe, who boasted that she had more children than the goddess Leto. Compare her with Arachne.'},
+  {h:'Weaving in Greece',p:'Search for the Panathenaic peplos. Who wove it, and what was it for? Why does this make Arachne’s challenge so shocking?'},
+  {h:'Design a tapestry',p:'Design your own tapestry with a message. Draw it and explain the message in three sentences.'}
+ ]},
+
+/* ---------------- 4 MEDUSA ---------------- */
+{id:'medusa',title:'The myth of Medusa',sub:'Perseus, the Gorgon and the patterns of Greek myth',when:'September',icon:'snake',col:'#1f9e74',
+ intro:'Retell the myth of Perseus and Medusa, judge the key moments and characters, explain why the Greeks told it, link it to the myth of Arachne, and spot patterns that link it to other Greek myths.',
+ learn:[
+  {t:'facts',h:'Meet the characters',items:[['Perseus','The hero, son of Zeus and Danaë'],['Danaë','Perseus’s mother, a princess of Argos'],['Acrisius','King of Argos, Perseus’s grandfather'],['Polydectes','The cruel King of Seriphos'],['Medusa','A Gorgon with snakes for hair'],['The Graeae','Three grey sisters with one eye'],['Andromeda','A princess chained to a rock'],['Dictys','A kind fisherman']]},
+  {t:'part',n:1,of:8,h:'A dangerous prophecy',b:['An oracle warns King Acrisius of Argos that his daughter’s son will one day kill him.','To stop this, he locks his daughter Danaë away in a bronze chamber.','But Zeus visits her as a shower of gold, and baby Perseus is born.','Terrified, Acrisius sets mother and baby adrift at sea in a wooden chest.'],kw:['oracle','a message from the gods about the future']},
+  {t:'part',n:2,of:8,h:'A foolish promise',b:['The chest washes up on the island of Seriphos. A kind fisherman, Dictys, takes them in.','Years later, King Polydectes wants to marry Danaë, but Perseus, now grown up, protects her.','At a feast, every guest must give the king a gift. Perseus has nothing to give.','He boasts that he will bring anything the king asks, even the head of Medusa!'],kw:['boast','to brag about what you can do']},
+  {t:'part',n:3,of:8,h:'Who was Medusa?',b:['Medusa was one of three Gorgon sisters, and the only one who could die.','She had living snakes for hair. Anyone who looked at her face turned to stone.','The Roman poet Ovid tells a sadder story: Medusa was once a beautiful young woman.','Poseidon harmed her in Athena’s temple. Athena punished Medusa, not Poseidon, by turning her hair into snakes.'],kw:['Gorgon','a monster whose gaze turns people to stone']},
+  {t:'part',n:4,of:8,h:'The grey sisters',b:['Athena and Hermes come to help. But Perseus must also find the nymphs who guard more magic gifts.','Only the Graeae know the way: three grey sisters who share one eye and one tooth.','As they pass the eye between them, Perseus snatches it.','He gives it back only when they tell him where to find the nymphs.'],kw:['Graeae','“the Grey Ones”: sisters born already old']},
+  {t:'facts',h:'Perseus’s toolkit',items:[['Polished shield','from Athena'],['Curved sword','from Hermes'],['Winged sandals','from the nymphs'],['Cap of invisibility','belongs to Hades'],['Magic bag','from the nymphs (the Greek word is kibisis)']]},
+  {t:'part',n:5,of:8,h:'Slaying Medusa',b:['In his winged sandals, Perseus flies to the edge of the world, where the Gorgons lie asleep.','He never looks at Medusa directly, only at her reflection in Athena’s shield.','With one swing of the curved sword, he cuts off her head and seals it in the bag.','From Medusa’s neck spring the winged horse Pegasus and the warrior Chrysaor.','Her sisters wake, but Perseus escapes in the cap of invisibility.'],kw:['Pegasus','the winged horse born from Medusa']},
+  {t:'part',n:6,of:8,h:'Andromeda and the sea monster',b:['Flying home, Perseus sees a princess chained to a rock by the sea.','Her mother, Queen Cassiopeia, had boasted that Andromeda was more beautiful than the sea nymphs.','To punish this pride, Poseidon sent a sea monster. Andromeda must be sacrificed to it.','Perseus kills the monster, frees Andromeda and marries her.'],kw:['hubris','too much pride, which angers the gods']},
+  {t:'part',n:7,of:8,h:'Return to Seriphos',b:['Back on Seriphos, Polydectes has been bullying Danaë.','Perseus marches into the king’s feast: “Here is the gift I promised!”','He holds up Medusa’s head, and Polydectes and his friends turn to stone.','Dictys becomes king. Perseus returns the magic gifts and gives the head to Athena.'],kw:['aegis','Athena’s goatskin cloak, where she places Medusa’s head']},
+  {t:'part',n:8,of:8,h:'The prophecy comes true',b:['Perseus sets out to make peace with his grandfather, but Acrisius flees in fear.','In the town of Larissa, Perseus takes part in athletic games.','He throws a discus. The wind catches it, and it strikes an old man in the crowd.','The old man is Acrisius. The prophecy has come true.'],kw:['fate','what is destined to happen and cannot be escaped']},
+  {t:'facts',h:'Why did the Greeks tell this myth?',items:[['To entertain','Monsters, magic and a daring rescue made a gripping story for poets to perform and artists to paint on pots.'],['To explain the world','Perseus, Andromeda, Cassiopeia and Pegasus all became constellations in the night sky.'],['To teach values','Respect the gods, keep your promises and beware of boasting.'],['To protect and to feel proud','Medusa’s face was painted on shields and buildings to scare off evil. Mycenae claimed Perseus as its founder.']]},
+  {t:'facts',h:'Patterns in Greek myth',items:[['A prophecy nobody can escape','Also in: Cronus and Zeus; Oedipus'],['A hero with a god for a parent','Also in: Heracles, son of Zeus'],['A king sends the hero on an impossible task','Also in: Jason and the Golden Fleece; the Labours of Heracles'],['Gods help their favourite heroes','Also in: Athena helps Odysseus'],['A monster must be defeated','Also in: Theseus and the Minotaur; Bellerophon and the Chimera'],['Pride is punished by the gods','Also in: Arachne, who boasted she could weave better than Athena']]},
+  {t:'html',h:'Have we seen this before? Medusa and Arachne',html:'<div class="two"><div><b>Medusa</b><p>A young woman who is punished by Athena. Her hair is changed: it becomes snakes. Someone else did wrong, but she pays the price.</p></div><div><b>Arachne</b><p>A young woman who is punished by Athena. Her hair is changed: it falls out. She challenged a goddess and lost everything.</p></div></div>'},
+  {t:'html',h:'Have we seen this before? Cronus and Acrisius',html:'<div class="two"><div><b>Cronus</b><p>A prophecy said one of his children would overthrow him. He swallowed each child as soon as it was born. Baby Zeus was hidden, grew up and overthrew him.</p></div><div><b>Acrisius</b><p>A prophecy said his grandson would kill him. He locked Danaë away, then cast her and baby Perseus out to sea. Perseus survived, and the prophecy came true.</p></div></div>'},
+  {t:'html',h:'The Greek hero’s journey',html:'<ol class="steps"><li>An unusual birth</li><li>Sent on an impossible quest</li><li>Help from the gods</li><li>Defeats a monster</li><li>Comes home a hero</li></ol>'}
+ ],
+ words:[['oracle','a message from the gods about the future'],['boast','to brag about what you can do'],['Gorgon','a monster whose gaze turns people to stone'],['Graeae','“the Grey Ones”: sisters born already old'],['Pegasus','the winged horse born from Medusa'],['hubris','too much pride, which angers the gods'],['aegis','Athena’s goatskin cloak, where she places Medusa’s head'],['fate','what is destined to happen and cannot be escaped'],['constellation','a group of stars that makes a picture in the sky'],['gorgoneion','a picture of Medusa’s face used to scare off evil']],
+ think:[
+  {k:'scale',q:'Perseus: brave or foolish?',l:'Brave',r:'Foolish',help:'He promised to bring back the head of a monster that turns people to stone, with no weapons, no plan and no idea where she lived.'},
+  {k:'scale',q:'Medusa: monster or victim? Was Athena’s punishment fair?',l:'Monster',r:'Victim',help:'Think about what Medusa does to anyone who looks at her, and about what was done to Medusa and who was punished for it.'},
+  {k:'pick',q:'The turning point: which moment changes the story the most?',opts:['A dangerous prophecy','A foolish promise','Who was Medusa?','The grey sisters','Slaying Medusa','Andromeda','Return to Seriphos','The prophecy comes true']},
+  {k:'agree',q:'Hero or helped? Agree or disagree?',items:['Perseus could not have succeeded without the gods.','Perseus wins by being clever, not by being strong.','Polydectes deserved to be turned to stone.']},
+  {k:'rank',q:'Rank the four reasons the Greeks told this myth, most important first.',items:['To entertain','To explain the world','To teach values','To protect and to feel proud']},
+  {k:'pick',q:'What can we learn? Choose the most important lesson.',opts:['You cannot escape your fate.','Everyone needs help sometimes.','Brains can beat danger.','Monsters are not always what they seem.','Pride and boasting lead to trouble.']},
+  {k:'q',q:'Medusa and Arachne: what do these two myths suggest about Athena?'},
+  {k:'q',q:'Cronus and Acrisius: what do both stories suggest about prophecies?'},
+  {k:'big',q:'“Perseus is the real hero of this myth.” How far do you agree?',starters:['I agree / disagree because...','However, some people might argue...','Overall, I think...'],help:'Think about: the gods, Medusa, Dictys and Andromeda. Remember Arachne too: who else did Athena punish?'}
+ ],
+ practise:[
+  {type:'order',h:'Put the story in order',items:['Acrisius sets Danaë and baby Perseus adrift in a chest.','Perseus boasts he will bring the head of Medusa.','Perseus snatches the eye of the Graeae.','Perseus cuts off Medusa’s head, looking at her reflection.','Perseus rescues Andromeda from the sea monster.','Polydectes and his friends are turned to stone.','A discus strikes Acrisius at the games in Larissa.']},
+  {type:'match',h:'Who gave Perseus each gift?',pairs:[['Polished shield','Athena'],['Curved sword','Hermes'],['Winged sandals','the nymphs'],['Cap of invisibility','belongs to Hades']]},
+  {type:'match',h:'Key words',pairs:[['oracle','a message from the gods about the future'],['boast','to brag about what you can do'],['hubris','too much pride, which angers the gods'],['aegis','Athena’s goatskin cloak'],['fate','what is destined and cannot be escaped'],['Graeae','three grey sisters with one eye']]},
+  {type:'sort',h:'Medusa, Arachne or both?',cats:['Medusa','Arachne','Both'],items:[['Punished by Athena',2],['Her hair becomes snakes',0],['Her hair falls out',1],['Someone else did wrong',0],['Challenged a goddess',1],['Story told most fully by Ovid',2]]},
+  {type:'tf',h:'True or false?',items:[['Zeus was the father of Perseus.',true],['All three Gorgons could die.',false],['Pegasus sprang from Medusa’s neck.',true],['Andromeda was punished for her own boasting.',false],['Dictys became king of Seriphos.',true],['Perseus killed Acrisius on purpose.',false]]},
+  {type:'write',h:'Story map: one sentence for each part',qs:['Part 1: A dangerous prophecy','Part 2: A foolish promise','Part 3: Who was Medusa?','Part 4: The grey sisters','Part 5: Slaying Medusa','Part 6: Andromeda and the sea monster','Part 7: Return to Seriphos','Part 8: The prophecy comes true']},
+  {type:'write',h:'Test the hero’s journey',qs:['Choose Theseus, Heracles or Jason. Which of the five steps of the hero’s journey does his story follow? Give an example for each step.','Why might so many Greek hero stories follow the same shape?']},
+  {type:'write',h:'Exit ticket: 3, 2, 1',qs:['Three things you learned about the myth','Two links to the Arachne myth or other myths','One question you still have']}
+ ],
+ quiz:{q:[
+  ['Why did Acrisius lock Danaë away?','An oracle said her son would kill him','She tried to run away','Zeus told him to','She insulted Hera'],
+  ['How did Zeus visit Danaë?','As a shower of gold','As a swan','As a bull','As an eagle'],
+  ['Where did the chest wash up?','Seriphos','Crete','Ithaca','Argos'],
+  ['Why did Perseus promise the head of Medusa?','He had no gift for the king','Athena asked him to','He wanted to marry Medusa','Dictys dared him'],
+  ['What did the Graeae share?','One eye and one tooth','One head','One pair of wings','One sword'],
+  ['How did Perseus avoid looking at Medusa?','He looked at her reflection in the shield','He closed his eyes','He wore the cap of invisibility','He attacked from behind a rock'],
+  ['What sprang from Medusa’s neck?','Pegasus and Chrysaor','The Hydra','Cerberus','Two more Gorgons'],
+  ['Why was Andromeda chained to a rock?','Her mother boasted about her beauty','She stole from Poseidon','She was a Gorgon','She refused to marry Perseus'],
+  ['What happened to Polydectes?','He was turned to stone','He became king of Argos','He married Danaë','He was eaten by the sea monster'],
+  ['How did the prophecy come true?','A discus hit Acrisius at the games','Perseus attacked Argos','Acrisius looked at Medusa’s head','Acrisius drowned at sea'],
+  ['What does hubris mean?','Too much pride, which angers the gods','A gift from the gods','A message about the future','A winged horse'],
+  ['Which Roman poet tells the sadder story of Medusa?','Ovid','Virgil','Homer','Hesiod']]},
+ extend:[
+  {h:'Medusa in art',p:'Search for “gorgoneion”. Find a picture of Medusa’s face on an ancient shield, building or cup. Describe it and explain why the Greeks put it there.'},
+  {h:'Stars of the story',p:'Find the constellations of Perseus, Andromeda, Cassiopeia and Pegasus. Draw one of them and write the myth it tells in three sentences.'},
+  {h:'Bellerophon and the Chimera',p:'Bellerophon rode Pegasus, the horse born from Medusa. Find out his story. How many steps of the hero’s journey does it follow?'},
+  {h:'Medusa’s side of the story',p:'Write a diary entry by Medusa on the day Perseus arrives. At least six sentences.'}
+ ]},
+
+/* ---------------- 6 MONSTERS ---------------- */
+{id:'monsters',title:'Monsters in Greek myth',sub:'Polyphemus, the Hydra, the Sirens, Scylla and Charybdis',when:'September to October',icon:'eye',col:'#c2364f',
+ intro:'What makes a Greek monster, and how do heroes beat them? Read each story silently, twice. Answer in full sentences: turn the words of the question into the start of your answer. Stuck? Read that paragraph again.',
+ learn:[
+  {t:'read',h:'Odysseus and the Cyclops Polyphemus',paras:['After the Trojan War, the Greek hero <b>Odysseus</b> set sail for his home on the island of <b>Ithaca</b>. He had twelve ships and many men. The journey home was long and dangerous. One day, they landed on an island where the <b>Cyclopes</b> lived. The Cyclopes were huge giants with only <b>one eye</b>, in the middle of their foreheads.','Odysseus chose twelve of his best men and went to explore. He took a bag of very strong <b>wine</b> with him. They found a huge <b>cave</b>. Inside there were baskets full of <b>cheese</b>, and pens full of lambs and young goats. The owner was not at home. The men wanted to take some cheese and run back to the ship, but Odysseus said no. He wanted to meet the owner, because he hoped the owner would give them gifts. So the men went inside <b>without being invited</b>, lit a fire and ate the cheese.','In the evening, the owner came home. He was <b>Polyphemus</b>, a Cyclops and the son of <b>Poseidon</b>, the god of the sea. He drove his sheep into the cave. Then he picked up an enormous <b>rock</b> and closed the entrance. Not even twenty wagons could have moved it. The men were <b>trapped</b>.','Polyphemus saw the men and asked who they were. Odysseus asked him to respect the gods and treat them as guests. In Greece, this was a very important rule called <b>hospitality</b>: a host must welcome, feed and protect his guests. Polyphemus laughed. He said that the Cyclopes did not care about the gods. Then he grabbed two of the men and <b>ate them</b> for his dinner. Afterwards, he fell asleep.','Odysseus wanted to kill him with his sword. But then he realised something terrible. If Polyphemus died, nobody would be strong enough to move the rock, and the men would all die in the cave. He needed a better <b>plan</b>. In the cave there was a huge wooden club made from an olive tree. The men cut off a long piece, <b>sharpened</b> one end to a point and hid it.','The next evening, Polyphemus ate two more men. Then Odysseus offered him the strong wine. Polyphemus loved it and asked for more. He asked Odysseus his name. Odysseus answered: “My name is <b>Nobody</b>.” Polyphemus said, “Then I will eat Nobody last. That is my gift to you.” Then, completely <b>drunk</b>, he fell fast asleep.','Odysseus and his men heated the sharp stake in the fire until it glowed. Then they used it to blind the sleeping Cyclops. Polyphemus woke with a roar so loud that the other Cyclopes came running to his cave. “Is someone hurting you?” they shouted. Polyphemus shouted back, “<b>Nobody</b> is hurting me!” The other Cyclopes said, “If nobody is hurting you, we cannot help you,” and they went home.','In the morning, the blind Polyphemus rolled away the rock to let his sheep out to eat grass. He sat at the entrance and felt the back of each sheep, so that the men could not escape. But Odysseus had tied each man <b>underneath</b> the sheep. He himself held on underneath the biggest ram. One by one, they all <b>escaped</b>.','Back on his ship, Odysseus could not stay quiet. He shouted, “Cyclops! If anyone asks who blinded you, tell them it was <b>Odysseus</b> of Ithaca!” Polyphemus threw a huge rock that nearly sank the ship. Then he prayed to his father Poseidon: “Let Odysseus never reach home. Or if he does, let him arrive late, alone and in trouble.” Poseidon heard him. Odysseus’s journey home took <b>ten years</b>.'],
+   qs:[['Find it','Where was Odysseus trying to get home to? (Paragraph 1)'],['Find it','Describe what the Cyclopes looked like. (Paragraph 1)'],['Find it','Name two things the men found inside the cave. (Paragraph 2)'],['Find it','Who was Polyphemus’s father? (Paragraph 3)'],['Find it','Why did Odysseus not kill Polyphemus while he was asleep? (Paragraph 5)'],['Find it','How did the men escape from the cave? (Paragraph 8)'],['Think','Why did Odysseus tell Polyphemus that his name was “Nobody”? Explain how the trick worked. (Paragraphs 6 and 7)'],['Think','Was Odysseus a good guest? Give one reason from the story. (Paragraphs 2 and 4)'],['Challenge','Was it a mistake for Odysseus to shout his real name? Explain your answer. (Paragraph 9)']]},
+  {t:'read',h:'Perseus and Medusa',paras:['<b>Medusa</b> was once a beautiful young woman. She was famous for her lovely long <b>hair</b>. She had two sisters who were immortal, but Medusa was <b>mortal</b>: she could die.','Medusa served in the temple of the goddess <b>Athena</b>. One day, the sea god <b>Poseidon</b> chased Medusa into Athena’s temple. Athena was furious that her temple had been disrespected. She blamed Medusa, and she <b>punished</b> her.','Athena turned Medusa into a <b>Gorgon</b>. Her beautiful hair became a mass of hissing <b>snakes</b>. Worst of all, anyone who looked at her face was turned to <b>stone</b>. Medusa went to live far away, at the edge of the world. Around her lair stood the stone statues of people who had looked at her.','Many years later, a king called <b>Polydectes</b> wanted to get rid of a young man called <b>Perseus</b>. He ordered Perseus to bring him the <b>head of Medusa</b>. Everyone thought this task was impossible.','But the gods helped Perseus. Athena gave him a bronze <b>shield</b>, polished until it was as shiny as a mirror. The messenger god <b>Hermes</b> gave him a curved sword. Some nymphs gave him <b>winged sandals</b> so that he could fly, a special <b>bag</b> to carry the head, and a <b>helmet</b> that made him invisible.','Perseus flew to the Gorgons’ lair. They were asleep. Perseus did not look at Medusa directly. Instead, he looked at her <b>reflection</b> in his shiny shield. Carefully, he <b>cut off her head</b> and put it into the bag. Medusa’s sisters woke up and chased him, but Perseus put on his helmet, became invisible and escaped.','On his way home, Perseus used Medusa’s head as a <b>weapon</b>. He saved Princess <b>Andromeda</b> from a sea monster, and he turned his enemies, including King Polydectes, to <b>stone</b>. At the end, he gave the head to Athena, who placed it on her shield.'],
+   qs:[['Find it','What was Medusa famous for before she became a monster? (Paragraph 1)'],['Find it','What is the difference between Medusa and her two sisters? (Paragraph 1)'],['Find it','Which goddess punished Medusa? (Paragraph 2)'],['Find it','What happened to anyone who looked at Medusa? (Paragraph 3)'],['Find it','Name two gifts the gods gave Perseus. (Paragraph 5)'],['Find it','How did Perseus cut off Medusa’s head without being turned to stone? (Paragraph 6)'],['Think','Do you think Medusa deserved her punishment? Give one reason from the story. (Paragraph 2)'],['Challenge','How are the stories of Arachne and Medusa similar?']]},
+  {t:'read',h:'Heracles and the Hydra',paras:['<b>Heracles</b> was the strongest hero in Greece. He was the son of <b>Zeus</b>, the king of the gods. But Zeus’s wife, the goddess <b>Hera</b>, hated him. She made Heracles go mad, and he did something terrible. To make up for it, Heracles had to serve <b>King Eurystheus</b> and complete twelve very hard tasks. These were called the <b>Labours of Heracles</b>.','His second Labour was to kill the <b>Hydra</b>. The Hydra was a giant water <b>snake</b> with <b>nine heads</b>. It lived in a dark swamp near a place called <b>Lerna</b>. Its breath was so <b>poisonous</b> that it could kill a person, and its blood was poisonous too. Some people say that Hera raised the Hydra herself, hoping it would destroy Heracles.','Heracles travelled to Lerna in his chariot with his nephew <b>Iolaus</b>. He found the Hydra’s lair and shot <b>flaming arrows</b> into it to make the monster come out. The Hydra rushed out and wrapped itself around his leg. Heracles held his breath, so that he would not breathe in the poison.','Heracles swung his <b>club</b> and smashed off one of the heads. But then something terrible happened: <b>two new heads</b> grew back in its place. Every time he destroyed a head, two more appeared. To make things worse, Hera sent a giant <b>crab</b> to bite his foot. Heracles crushed the crab and kept fighting.','Heracles realised that he could not win on his own. He shouted to Iolaus for <b>help</b>. Iolaus lit a <b>torch</b>. Every time Heracles cut off a head, Iolaus <b>burned</b> the neck with the flames. The burns stopped any new heads from growing.','At last, only one head was left: the middle head, which was <b>immortal</b>. Heracles cut it off with a sword, but it was still alive. So he <b>buried</b> it deep in the ground and put a huge <b>rock</b> on top of it.','Before he left, Heracles dipped his <b>arrows</b> in the Hydra’s poisonous blood. From then on, his arrows were deadly. But when he returned, King Eurystheus said that this Labour <b>did not count</b>, because Iolaus had helped him.'],
+   qs:[['Find it','Who was Heracles’s father? (Paragraph 1)'],['Find it','What were the Labours of Heracles? (Paragraph 1)'],['Find it','Describe the Hydra. Give two details. (Paragraph 2)'],['Find it','What happened when Heracles cut off one of the heads? (Paragraph 4)'],['Find it','How did Iolaus help Heracles? (Paragraph 5)'],['Find it','What did Heracles do with the last head? (Paragraph 6)'],['Think','Could Heracles have beaten the Hydra on his own? Explain your answer. (Paragraphs 4 and 5)'],['Challenge','King Eurystheus said this Labour did not count. Do you think that was fair? Explain why. (Paragraph 7)']]},
+  {t:'read',h:'Odysseus and the Sirens',paras:['After escaping from Polyphemus, Odysseus had many more adventures. For a whole year, he and his men stayed on the island of the goddess <b>Circe</b>. When they were ready to leave, Circe <b>warned</b> Odysseus about the dangers ahead. The first danger was the <b>Sirens</b>.','The Sirens lived on an island in the sea. They sang the most beautiful <b>song</b> in the world. Any sailor who heard it forgot about his home and his family. He sailed towards the Sirens and <b>never went home</b>. Around them lay great piles of <b>bones</b>: the bones of the sailors who had listened to their song.','Circe told Odysseus what to do. His men must block their ears with <b>wax</b>, so that they could not hear the song. But if Odysseus wanted to hear it himself, his men must <b>tie him to the mast</b> of the ship, so that he could not move.','As the ship came near the island, the wind suddenly stopped and the sea became calm. The men took down the sail and began to <b>row</b>. Odysseus cut a large piece of wax with his sword and softened it in his hands. He pressed it into each man’s ears. Then the men tied him tightly to the mast. He gave them an order: “If I beg you to untie me, tie me <b>tighter</b>.”','Then the Sirens began to sing. They called to Odysseus by his name. They told him to stop his ship and listen. They promised that anyone who listened to them would <b>know everything</b>: everything that happened in the Trojan War, and everything that happens on earth.','Odysseus longed to go to them. He <b>begged</b> his men to untie him, and he signalled to them with his eyebrows. But the men could not hear the song, and they remembered his order. Two of them got up and tied him with even more <b>ropes</b>. The rest kept rowing.','At last, the ship was far away and the song could no longer be heard. The men took the wax out of their ears and untied Odysseus. They had all <b>survived</b>. Odysseus had heard the song of the Sirens, and he was still <b>alive</b>.'],
+   qs:[['Find it','Which goddess warned Odysseus about the Sirens? (Paragraph 1)'],['Find it','What happened to sailors who heard the Sirens’ song? (Paragraph 2)'],['Find it','What lay in great piles around the Sirens? (Paragraph 2)'],['Find it','What did the men put in their ears? Why? (Paragraph 3)'],['Find it','What order did Odysseus give his men before the Sirens began to sing? (Paragraph 4)'],['Find it','What did the Sirens promise to anyone who listened to them? (Paragraph 5)'],['Think','Why did Odysseus ask to be tied to the mast, instead of putting wax in his own ears? (Paragraphs 3 and 5)'],['Think','Were the men right to ignore Odysseus when he begged to be untied? Give one reason from the story. (Paragraphs 4 and 6)'],['Challenge','Today, people call something very tempting but dangerous a “Siren song”. Think of one example from modern life. Explain why it is like the song of the Sirens.']]},
+  {t:'read',h:'Odysseus between Scylla and Charybdis',paras:['Soon after the Sirens, the ship came to a narrow <b>strait</b> between two tall cliffs. Circe had warned Odysseus about this place too. Under one cliff lived <b>Charybdis</b>. High up on the other cliff lived <b>Scylla</b>. Every ship that sailed through had to pass one of them.','<b>Charybdis</b> was a terrible <b>whirlpool</b>. Three times a day she sucked the dark sea water down, and three times a day she spat it out again. If a ship was near her when she sucked the water down, it was <b>lost</b>. Not even <b>Poseidon</b>, the god of the sea, could save it.','<b>Scylla</b> lived in a dark cave, high up in the cliff. She had <b>twelve feet</b> and <b>six long necks</b>. On each neck was a terrible head with <b>three rows of teeth</b>. Her voice sounded like the yelp of a young puppy. Whenever a ship sailed past, each head snatched <b>one man</b> from it. Scylla was <b>immortal</b>, so nobody could fight her and win.','Odysseus asked Circe if he could fight Scylla. Circe told him not to be foolish. “Sail close to Scylla’s cliff and row as fast as you can,” she said. “It is better to lose <b>six men</b> than to lose your whole ship.”','Odysseus told his men to keep away from the whirlpool, but he did <b>not</b> tell them about Scylla. He was afraid that they would stop rowing and hide inside the ship. Then he forgot Circe’s advice. He put on his <b>armour</b>, picked up two spears and stood at the front of the ship, ready to fight.','Everyone stared in terror at Charybdis as she sucked down the sea. While they were looking the other way, Scylla <b>struck</b>. She snatched <b>six men</b> from the ship. They screamed out Odysseus’s name as she lifted them up to her cave. Odysseus said that it was the most <b>terrible</b> thing he saw on all his travels.','Later, Odysseus lost his ship and all of his men. <b>Alone</b>, he drifted on the sea back towards Charybdis. As the whirlpool sucked the water down, he leapt up and held on to a <b>fig tree</b> that grew on the cliff. He hung there for hours, like a bat. At last, Charybdis spat out a piece of his broken ship. He dropped onto it and <b>escaped</b>.'],
+   qs:[['Find it','Who lived on each side of the strait? (Paragraph 1)'],['Find it','What was Charybdis, and what did she do three times a day? (Paragraph 2)'],['Find it','Describe Scylla. Give two details. (Paragraph 3)'],['Find it','What advice did Circe give Odysseus? (Paragraph 4)'],['Find it','Why did Odysseus not tell his men about Scylla? (Paragraph 5)'],['Find it','How did Odysseus escape from Charybdis at the end? (Paragraph 7)'],['Think','Odysseus chose to sail close to Scylla and lose six men. Was this the right choice? Explain your answer. (Paragraphs 2, 4 and 6)'],['Challenge','People say they are “between Scylla and Charybdis” when they must choose between two bad things. Think of an example from real life or from a story you know. Explain why it is like Odysseus’s choice.']]},
+  {t:'facts',h:'What do the monsters stand for?',items:[['The Sirens','Temptation'],['Polyphemus','Arrogance and pride'],['Scylla','Fear and panic'],['Charybdis','Destruction and greed']]}
+ ],
+ words:[['Cyclops','a giant with only one eye, in the middle of his forehead. More than one are called Cyclopes.'],['Gorgon','a female monster with snakes for hair'],['Hydra','a giant water snake with many heads'],['Siren','a sea monster whose beautiful song pulls sailors to their death, often shown as a bird with a woman’s head'],['whirlpool','water that spins round very fast and pulls things down into it'],['strait','a narrow stretch of sea between two pieces of land'],['hero','a brave person who does great and difficult deeds'],['mortal','a human who can die'],['immortal','someone or something that can never die'],['hospitality','the Greek rule that a host must welcome, feed and protect guests, and guests must respect their host. The Greek word is xenia.'],['Labour','a very hard task. Heracles had to complete twelve Labours.'],['lair','the home or hiding place of a wild animal or monster'],['tempting','making you want something, even when it is bad for you']],
+ think:[
+  {k:'pick',q:'Which monster is the scariest?',opts:['Polyphemus','Medusa','The Hydra','The Sirens','Scylla','Charybdis'],help:'“I think the scariest monster is... because...”'},
+  {k:'q',q:'Choose one monster. Is it a monster because of what it looks like, or because of what it does?',help:'“I think... is a monster because of what it... For example, in the story...”'},
+  {k:'q',q:'How did each hero beat his monster? Did he use strength, a trick, advice from a god, or help from others?',help:'“Odysseus beat Polyphemus by... Perseus beat Medusa by... Heracles beat the Hydra by...”'},
+  {k:'scale',q:'Did Odysseus survive mostly by being strong or by being clever?',l:'Strong',r:'Clever',help:'“In all three stories, Odysseus... This shows that a Greek hero...”'},
+  {k:'q',q:'Why do you think the Greeks told stories about monsters? What can we learn from them today?',help:'“I think the Greeks told these stories because... We can learn that...”'},
+  {k:'big',q:'What makes a Greek monster, and how do heroes beat them?',starters:['I think a Greek monster is...','For example, in the story of...','Heroes beat monsters by...','This shows that...','The Greeks told these stories because...'],help:'Use examples from at least two of the myths.'}
+ ],
+ practise:[
+  {type:'sort',h:'How did the hero win?',cats:['Strength','A trick','Help or advice'],items:[['Odysseus calls himself “Nobody”',1],['Iolaus burns the Hydra’s necks',2],['Odysseus hides his men under the sheep',1],['Circe tells Odysseus to use wax',2],['Heracles crushes the giant crab',0],['Athena lends Perseus a shiny shield',2]]},
+  {type:'match',h:'Monster facts',pairs:[['Polyphemus','one-eyed son of Poseidon'],['The Hydra','nine-headed water snake at Lerna'],['The Sirens','sang a song that made sailors forget home'],['Scylla','six heads, each with three rows of teeth'],['Charybdis','a whirlpool that swallowed the sea three times a day'],['Medusa','her face turned people to stone']]},
+  {type:'tf',h:'True or false?',items:[['Odysseus’s men were invited into the cave.',false],['Two new heads grew back when a Hydra head was cut off.',true],['Odysseus put wax in his own ears.',false],['Scylla was immortal.',true],['Eurystheus said the Hydra Labour did not count.',true],['Odysseus warned his men about Scylla.',false]]},
+  {type:'tool',name:'monster',h:'Create your own Greek monster'}
+ ],
+ quiz:{q:[
+  ['What name did Odysseus give Polyphemus?','Nobody','Somebody','Zeus','Ithaca'],
+  ['Who was the father of Polyphemus?','Poseidon','Zeus','Hades','Hephaestus'],
+  ['How did the Greeks escape from the cave?','Underneath the sheep','Through a hole in the roof','In empty wine jars','While Polyphemus was out'],
+  ['What happened when Heracles cut off a Hydra head?','Two new heads grew back','The Hydra died','The Hydra turned to stone','The head flew away'],
+  ['Who helped Heracles fight the Hydra?','Iolaus','Perseus','Odysseus','Eurystheus'],
+  ['What did Hera send to bite Heracles’s foot?','A giant crab','A snake','A scorpion','A dog'],
+  ['Who warned Odysseus about the Sirens?','Circe','Athena','Calypso','Hera'],
+  ['Why was Odysseus tied to the mast?','So he could hear the song safely','As a punishment','To steer the ship','To fight Scylla'],
+  ['How many heads did Scylla have?','Six','Three','Nine','One'],
+  ['What was Charybdis?','A whirlpool','A giant','A bird','A snake'],
+  ['How did Odysseus survive Charybdis alone?','He held on to a fig tree','He swam to shore','Poseidon saved him','He fought her with spears'],
+  ['What is the Greek word for hospitality?','xenia','hubris','kratos','demos']]},
+ extend:[
+  {h:'Monster diary',p:'Choose Polyphemus, Medusa, the Hydra, the Sirens or Scylla. Write a diary entry about the day the hero came, told by the monster. At least six sentences: how you felt, what the hero did, and what you think of him now. “Dear Diary, today a stranger came to my...”'},
+  {h:'WANTED poster',p:'Make a WANTED poster for one of the monsters: a large picture, its name, a description, the crimes it has committed, where it was last seen, a warning, and a reward.'},
+  {h:'Comic strip',p:'Retell one of the myths as a comic strip in six boxes, with a one-sentence caption under each picture.'},
+  {h:'Homework: create your own epic monster',p:'Invent a new monster that could appear in the Odyssey. Where does it live? What does it look like (use adjectives and similes)? Give it a Greek name with the name builder in the Practise tab. What human weakness does it represent? How does Odysseus face it, with cleverness or strength? What lesson does the story teach? Submit it on Google Classroom as a Google Doc or Slide, with a drawing if you like.'}
+ ]},
+
+/* ---------------- 7 ILIAD ---------------- */
+{id:'iliad',title:'The Trojan War',sub:'Homer’s Iliad',when:'October',icon:'helmet',col:'#b8741a',
+ intro:'Homer was a Greek poet who lived about 2,700 years ago. The Iliad is a very long poem about the Trojan War. Troy was a rich city with huge, strong walls. Read each part, answer the questions, then give your opinion: “I think... because...”',
+ learn:[
+  {t:'html',h:'How did the war start?',html:'<ol class="steps"><li><b>The golden apple</b> Paris must choose the most beautiful goddess</li><li><b>Paris takes Helen</b> He takes the wife of King Menelaus to Troy</li><li><b>The Greeks sail</b> 1,000 Greek ships go to Troy to get Helen back</li><li><b>Ten years of war</b> The Iliad tells the story of the tenth year</li></ol>'},
+  {t:'read',h:'Part 1: The golden apple',paras:['A long time ago, the gods went to a wedding. Eris, the goddess of arguments, was not invited. She was very angry, so she threw a golden apple into the party. On the apple were the words “For the most beautiful.” Three goddesses wanted the apple: Hera, Athena and Aphrodite. Zeus did not want to choose, so he asked a young prince of Troy called Paris to be the judge. Each goddess offered Paris a gift. Hera offered him power. Athena offered him wisdom and success in war. Aphrodite offered him the most beautiful woman in the world. Paris chose Aphrodite.'],qs:[['1','Why was Eris angry?'],['2','What was written on the golden apple?'],['3','Name the three goddesses who wanted the apple.'],['4','Which goddess did Paris choose, and what did she promise him?'],['Stop and think','Do you think Paris made a good choice?']]},
+  {t:'read',h:'Part 2: Paris takes Helen',paras:['The most beautiful woman in the world was Helen. But there was a problem: Helen was already married. Her husband was Menelaus, the king of Sparta in Greece. Paris sailed to Sparta and stayed with Menelaus as a guest. Menelaus was kind to him and gave him food and a place to stay. But when Menelaus went away on a trip, Paris took Helen and sailed back with her to his home city of Troy. Some stories say Helen went willingly, and some say she was taken against her will. The Greeks believed it was very wrong to treat your host badly.'],qs:[['5','Who was Helen’s husband?'],['6','Which city was Menelaus king of?'],['7','How did Menelaus treat Paris when he arrived?'],['8','Where did Paris take Helen?'],['Stop and think','Was Paris right to take Helen?']]},
+  {t:'read',h:'Part 3: The Greeks sail to Troy',paras:['Menelaus was furious. He asked his brother Agamemnon, the most powerful king in Greece, for help. Agamemnon gathered a huge army from all over Greece, and about 1,000 ships sailed to Troy. The greatest Greek warrior was Achilles. His mother was a sea goddess called Thetis, and he was faster and stronger than any other man. Troy had strong, high walls, so the Greeks could not get inside. The war went on for ten long years. The Iliad, a long poem by Homer, tells the story of a few weeks in the tenth year of the war.'],qs:[['9','Who was Agamemnon?'],['10','About how many ships sailed to Troy?'],['11','Who was the greatest Greek warrior?'],['12','Why could the Greeks not get into Troy?'],['13','How long did the war last?']]},
+  {t:'read',h:'Part 4: Achilles is angry',paras:['The Iliad begins with an argument. Agamemnon took away a prize that Achilles had won. Achilles felt insulted and said, “I will not fight for you anymore!” He went back to his tent and stayed there with his best friend, Patroclus. Without Achilles, the Greeks began to lose. The Trojans, led by Prince Hector, pushed them back towards their ships. Hector was the older brother of Paris and the bravest of all the Trojans.'],qs:[['14','What did Agamemnon do that made Achilles angry?'],['15','Who was Achilles’ best friend?'],['16','What happened to the Greeks when Achilles stopped fighting?'],['17','Who was Hector?'],['Stop and think','Was Achilles right to stop fighting, even though his friends were losing?']]},
+  {t:'read',h:'Part 5: Hector and Andromache',paras:['Before going back into battle, Hector went to say goodbye to his family. His wife Andromache was waiting at the city walls with their baby son, Astyanax. Andromache was frightened. She begged Hector to stay safe inside the walls. Hector said he could not hide, because he had to protect Troy and its people. Then he reached out to hold his baby son. But the baby cried and hid from him! He was scared of Hector’s big shiny helmet with its tall horsehair crest. Hector and Andromache laughed. Hector took off his helmet, hugged his son and prayed that one day his son would grow up to be a great man. Then he went back to the fighting.'],qs:[['18','Who was Andromache?'],['19','What was the name of Hector’s baby son?'],['20','What did Andromache ask Hector to do?'],['21','Why did the baby cry?'],['22','What did Hector do to make him feel better?'],['Stop and think','Should Hector have stayed with his family or gone back to fight?']]},
+  {t:'read',h:'Part 6: Patroclus in the armour',paras:['Patroclus could not bear to watch the Greeks losing. He said to Achilles, “If you will not fight, let me wear your armour. The Trojans will think I am you and they will run away.” Achilles agreed, but he warned Patroclus to come back as soon as the Trojans were pushed away from the ships. At first the plan worked and the Trojans ran. But Patroclus forgot the warning and went too far, right up to the walls of Troy. There he met Hector. Hector defeated Patroclus in battle, and Patroclus died. Hector took Achilles’ armour.'],qs:[['23','Why did Patroclus want to wear Achilles’ armour?'],['24','What warning did Achilles give him?'],['25','Did Patroclus listen to the warning?'],['26','Who defeated Patroclus?'],['Stop and think','Who is most to blame for what happened to Patroclus: Patroclus, Achilles or Hector?']]},
+  {t:'read',h:'Part 7: Achilles and Hector',paras:['When Achilles heard the news, he was heartbroken. He cried and poured dust over his head to show his sadness. Now he wanted only one thing: revenge on Hector. His mother Thetis asked Hephaestus, the god of blacksmiths, to make him new armour. Achilles made peace with Agamemnon and went back to battle. The Trojans ran inside their city, but Hector stayed outside the gates to face Achilles alone. Hector knew that Achilles was stronger. At first he ran, and Achilles chased him three times around the walls of Troy. Then Hector stopped and turned to fight. Achilles won, and Hector died. Achilles was still so angry that he would not give Hector’s body back to his family, so they could not hold a funeral. Andromache was watching from the walls and was filled with sadness.'],qs:[['27','How did Achilles feel when he heard about Patroclus?'],['28','Which god made Achilles’ new armour?'],['29','How many times did Achilles chase Hector around the walls?'],['30','Who won the fight?'],['Stop and think','Was Achilles right to take revenge on Hector?']]},
+  {t:'read',h:'Part 8: Priam visits Achilles',paras:['Hector’s old father, King Priam, was very sad. He wanted his son back so that he could give him a proper funeral. With help from the god Hermes, Priam secretly crossed into the Greek camp at night and went into Achilles’ tent. He knelt down and kissed Achilles’ hands. He said, “Think of your own father, Achilles. Have pity on me.” Achilles thought of his own father, far away in Greece. The two men cried together: Priam for his son, and Achilles for his father and for Patroclus. Achilles gave Hector’s body back to Priam and agreed to stop the fighting for eleven days so that the Trojans could hold a funeral. The Iliad ends with the funeral of Hector.'],qs:[['31','Who was Priam?'],['32','Which god helped Priam?'],['33','What did Priam ask Achilles to think about?'],['34','Why did Achilles and Priam both cry?'],['35','How does the Iliad end?'],['Stop and think','Was Achilles a good person, a bad person, or a bit of both?']]}
+ ],
+ words:[['Homer','the Greek poet of the Iliad and the Odyssey, who lived about 2,700 years ago'],['Iliad','Homer’s poem about a few weeks in the tenth year of the Trojan War'],['epic','a very long poem about heroes and gods'],['Troy','a rich city with huge, strong walls'],['Eris','the goddess of arguments'],['Menelaus','king of Sparta, Helen’s husband'],['Agamemnon','the most powerful king in Greece, brother of Menelaus'],['Achilles','the greatest Greek warrior, son of the sea goddess Thetis'],['Patroclus','Achilles’ best friend'],['Hector','prince of Troy, the bravest of the Trojans'],['Andromache','Hector’s wife'],['Priam','king of Troy, father of Hector and Paris']],
+ think:[
+  {k:'pick',q:'Which gift would you have chosen?',opts:['Power, from Hera','Wisdom and success in war, from Athena','The most beautiful woman in the world, from Aphrodite']},
+  {k:'pick',q:'Who is most to blame for what happened to Patroclus?',opts:['Patroclus','Achilles','Hector']},
+  {k:'scale',q:'Was Achilles a good person, a bad person, or a bit of both?',l:'Good',r:'Bad'},
+  {k:'pick',q:'Who is the real hero of the Iliad?',opts:['Achilles','Hector'],help:'“I think the real hero is... because...”'},
+  {k:'big',q:'Who is the real hero of the Iliad: Achilles or Hector?',starters:['I think the real hero is... because...','However, some people might argue...','Overall, I think...'],help:'Think about: bravery, family, anger, revenge and pity.'}
+ ],
+ practise:[
+  {type:'order',h:'Put the events in order',items:['Eris throws the golden apple into the wedding.','Paris chooses Aphrodite.','Paris takes Helen to Troy.','About 1,000 Greek ships sail to Troy.','Achilles refuses to fight after his argument with Agamemnon.','Patroclus fights in Achilles’ armour and is killed by Hector.','Achilles kills Hector.','Priam visits Achilles to ask for Hector’s body.']},
+  {type:'match',h:'Who is who?',pairs:[['Paris','prince of Troy who judged the goddesses'],['Helen','wife of Menelaus'],['Agamemnon','most powerful king in Greece'],['Thetis','sea goddess, mother of Achilles'],['Astyanax','Hector’s baby son'],['Priam','king of Troy, father of Hector']]},
+  {type:'sort',h:'Greek or Trojan?',cats:['Greek','Trojan'],items:[['Achilles',0],['Hector',1],['Menelaus',0],['Priam',1],['Patroclus',0],['Andromache',1],['Agamemnon',0],['Paris',1]]},
+  {type:'tf',h:'True or false?',items:[['The war lasted ten years.',true],['The Iliad tells the whole story of the war.',false],['Hephaestus made new armour for Achilles.',true],['The baby Astyanax was scared of Hector’s helmet.',true],['Achilles gave Hector’s body back straight away.',false],['The Iliad ends with the funeral of Hector.',true]]}
+ ],
+ quiz:{q:[
+  ['Who threw the golden apple?','Eris','Hera','Athena','Aphrodite'],
+  ['What was written on the apple?','For the most beautiful','For the wisest','For the strongest','For Paris'],
+  ['Which goddess did Paris choose?','Aphrodite','Hera','Athena','Artemis'],
+  ['Who was Helen’s husband?','Menelaus','Agamemnon','Paris','Priam'],
+  ['Why could the Greeks not get into Troy?','It had strong, high walls','It was on an island','The gods hid it','It was too far away'],
+  ['Why did Achilles stop fighting?','Agamemnon took away his prize','He was wounded','Thetis told him to','He was afraid of Hector'],
+  ['Who wore Achilles’ armour into battle?','Patroclus','Hector','Odysseus','Menelaus'],
+  ['How many times did Achilles chase Hector around the walls?','Three','Seven','Ten','Once'],
+  ['Which god helped Priam reach Achilles’ tent?','Hermes','Apollo','Ares','Zeus'],
+  ['Who wrote the Iliad?','Homer','Ovid','Virgil','Sophocles'],
+  ['Who was the mother of Achilles?','Thetis','Hera','Andromache','Helen'],
+  ['How does the Iliad end?','With the funeral of Hector','With the Trojan Horse','With the death of Achilles','With Helen going home']]},
+ extend:[
+  {h:'The end of the Trojan War',p:'Use BBC Bitesize, Britannica Kids or National Geographic Kids. Make a fact file called “The End of the Trojan War”. a) What was the Trojan Horse, and how did it help the Greeks win? b) How did Achilles die? (Search for “Achilles’ heel”.) c) What happened to Helen at the end of the war? d) Who was Odysseus, and what happened to him after the war?'},
+  {h:'A vase from Troy',p:'Find a picture of an ancient Greek vase showing a scene from the Trojan War. Write one sentence describing what you can see.'},
+  {h:'How and why the war started',p:'Research: What did the prophecy say about baby Paris, and what did his parents do? Who was not invited to the wedding of Peleus and Thetis? What rewards did each goddess offer Paris? What happened after Paris took Helen to Troy?'},
+  {h:'Hector: the great hero',p:'Research Hector. Who were his parents? How did his marriage to Andromache show his caring side? What was his relationship like with Paris? What happened when he fought Ajax? How did he nearly change the course of the war when he attacked the Greek ships?'}
+ ]},
+
+/* ---------------- 8 ALPHABET ---------------- */
+{id:'alphabet',title:'The Greek alphabet',sub:'24 letters: capitals, lower case and their names',when:'October',icon:'alpha',col:'#0e8fa6',
+ intro:'Where does the word “alphabet” come from? From the first two Greek letters: alpha + beta. Learn all 24 letters, their names and the sounds they make, then read and write Greek words.',
+ learn:[{t:'alpha'},{t:'facts',h:'Handy rules',items:[['Final sigma','σ is written ς at the end of a word: Ζευς, Περσευς.'],['Look-alikes','η is ē, ν is n, ρ is r, χ is ch, ω is ō and υ is u or y. They look like English letters, but they are not.'],['ου','The two letters ου together make the sound “ou”, as in Μεδουσα.'],['Long and short','ε is a short e and η a long ē; ο is a short o and ω a long ō (omega means “big o”).']]},{t:'tool',name:'greekname'}],
+ words:[['alphabet','from alpha + beta, the first two Greek letters'],['capital','a big letter, like Α'],['lower case','a small letter, like α'],['vowel','α ε η ι ο υ ω'],['consonant','all the other letters'],['transliterate','to write a word in the letters of another alphabet']],
+ think:[
+  {k:'q',q:'Which Greek letters look most like English letters but make a different sound?'},
+  {k:'q',q:'Why do you think so many words in science and maths come from Greek?'},
+  {k:'q',q:'Which Greek letter is your favourite to write, and why?'}
+ ],
+ practise:[
+  {type:'letters',h:'Name that letter'},
+  {type:'translit',h:'Names from Greek myths: write them in English letters',items:[['Ζευς',['zeus']],['Αθηνη',['athene','athena','athēnē']],['Απολλων',['apollon','apollo','apollōn']],['Ποσειδων',['poseidon','poseidōn']],['Αρτεμις',['artemis']],['Διονυσος',['dionysos','dionysus','dionusos']],['Μεδουσα',['medousa','medusa']],['Αραχνη',['arachne','arachnē']],['Οδυσσευς',['odysseus','odusseus']],['Αχιλλευς',['achilleus','achilles']],['Κυκλωψ',['kyklops','kyklōps','cyclops','kuklops']],['Ολυμπος',['olympos','olympus','olumpos']]]},
+  {type:'translit',h:'Greek words that gave us English words: write each in English letters',items:[['μυθος',['mythos','muthos']],['θεατρον',['theatron']],['ψυχη',['psyche','psychē','psuche']],['δραμα',['drama']],['φιλοσοφια',['philosophia']],['κροκοδειλος',['krokodeilos']],['μουσικη',['mousike','mousikē']],['ηλεκτρον',['elektron','ēlektron']]]},
+  {type:'match',h:'Which English word came from it?',pairs:[['μυθος','myth'],['θεατρον','theatre'],['ψυχη','psychology'],['φιλοσοφια','philosophy'],['κροκοδειλος','crocodile'],['μουσικη','music'],['ηλεκτρον','electric']]},
+  {type:'sort',h:'Greek or Latin? School subjects',cats:['From Greek','From Latin'],items:[['Mathematics',0],['Drama',0],['Geography',0],['Physics',0],['Biology',0],['Psychology',0],['Music',0],['History',0],['Science',1],['Education',1],['Politics',0],['Language',1]]},
+  {type:'write',h:'Copy these words (one per line), then write each in English letters',qs:['Ελλας  Αθηναι  Σπαρτη','ανθρωπος  φωνη  φυσις','δημοκρατια  σοφια  θεατρον  πολις','βιος  λογος  ζωον  γη','ουρανος  θαλασσα  αστηρ']}
+ ],
+ quiz:{alpha:true,q:[
+  ['Which two letters give us the word “alphabet”?','alpha and beta','alpha and omega','alpha and gamma','beta and gamma'],
+  ['How many letters are in the Greek alphabet?','24','26','22','20'],
+  ['Which letter is used for s at the end of a word?','ς','σ','ζ','ξ'],
+  ['What does ου sound like?','ou','oh','u','ow'],
+  ['Which is the last letter of the Greek alphabet?','omega','zeta','psi','chi']]},
+ extend:[
+  {h:'Greek letters in maths',p:'Online research: what do these Greek letters mean in maths and science? θ, π, Σ, α β γ, μ, Ω.'},
+  {h:'Secret messages',p:'Write a message to a friend in Greek letters. Can they read it?'},
+  {h:'Greek words all around us',p:'Find five shop names, brands or words in your house that come from Greek (for example Nike, the goddess of victory).'}
+ ]},
+
+/* ---------------- 9 THEATRE ---------------- */
+{id:'theatre',title:'Ancient Greek theatre',sub:'The festival, the building, the actors and the plays',when:'November',icon:'mask',col:'#d6477a',
+ intro:'Greek theatre began in Athens. Find out why the Greeks went to the theatre, what a Greek theatre looked like, how actors performed, and the difference between tragedy and comedy.',
+ learn:[
+  {t:'facts',h:'Part 1: The festival of Dionysus',items:[['Where and when','Greek theatre began in Athens. It was most popular in the 5th century BCE (the 400s BCE).'],['Dionysus','Plays were performed at a festival for Dionysus, the god of wine and of theatre. The festival was called the City Dionysia.'],['A competition','Writers entered their plays into a competition. Judges chose the winner, who won a prize and great fame.'],['A huge audience','The Theatre of Dionysus in Athens could hold around 15,000 people. Going to the theatre was an important event for the whole city.'],['All day','Plays were performed in daylight, from morning onwards. The audience brought food and drink and stayed all day.']]},
+  {t:'theatre'},
+  {t:'facts',h:'Part 3: Actors, masks and the chorus',items:[['Only men','All actors were men. They played the women’s parts too.'],['Three actors','In tragedy there were only three actors. Each actor played several characters by changing his mask and costume.'],['Masks','Every actor wore a mask made of linen, cork or wood. Masks showed whether a character was young or old, a man or a woman, happy or sad. Their big features could be seen from the back rows.'],['The chorus','A group of performers (about 12 to 15 in tragedy, 24 in comedy) who sang and danced in the orchestra. They commented on the story and gave advice to the characters.']]},
+  {t:'html',h:'Part 4: Tragedy and comedy',html:'<div class="two"><div><b>Tragedy</b><p>Serious plays with sad endings. Stories usually came from Greek myths, about heroes and kings. The main character often makes a terrible mistake and suffers.</p><p><i>Writers:</i> Aeschylus, Sophocles and Euripides.<br><i>Example:</i> Sophocles’ <i>Oedipus the King</i>.</p></div><div><b>Comedy</b><p>Funny plays with happy endings. Stories were often made up and very silly. Comedies made fun of real, famous people, such as politicians.</p><p><i>Writer:</i> Aristophanes.<br><i>Example:</i> <i>The Frogs</i>, where the god Dionysus travels to the Underworld.</p></div></div>'}
+ ],
+ words:[['City Dionysia','the festival for Dionysus where plays were performed'],['theatron','“seeing place”: rows of stone seats built into a hillside'],['orchestra','“dancing place”: the round, flat space where the chorus sang and danced'],['skene','“hut” or “tent”: the building behind the orchestra, used for changing and as a background'],['proskenion','the raised stage in front of the skene'],['parodos','a side entrance, used by the chorus and the audience'],['chorus','a group who sang and danced and commented on the story'],['tragedy','a serious play with a sad ending'],['comedy','a funny play with a happy ending'],['mechane','a crane that lowered actors playing gods onto the stage']],
+ think:[
+  {k:'q',q:'Why do you think people enjoy watching stories acted out?',help:'“I think people enjoy watching stories because...”'},
+  {k:'pick',q:'Would it be harder or easier to act wearing a mask?',opts:['Harder','Easier']},
+  {k:'scale',q:'Was it fair that only men could act in Greek plays?',l:'Fair',r:'Unfair'},
+  {k:'q',q:'Give two ways Greek theatre is similar to theatre or cinema today, and two ways it is different.',help:'Think about the building, the actors, masks, the audience, the time of day, the reason for the plays.'},
+  {k:'pick',q:'Would you have enjoyed watching plays all day at the festival?',opts:['Yes','No']},
+  {k:'big',q:'Why was theatre so important to the ancient Greeks?',starters:['Theatre was important to the Greeks because...','Another reason is...','I think the most important reason is... because...'],help:'Use these ideas: religion (Dionysus), the competition, the huge audience, stories from myth, comedy making fun of politicians.'}
+ ],
+ practise:[
+  {type:'label',h:'Label the theatre'},
+  {type:'sort',h:'Tragedy or comedy?',cats:['Tragedy','Comedy'],items:[['A king discovers a terrible secret and his life is ruined.',0],['Two men build a city in the sky with the birds.',1],['A play that makes fun of a famous Athenian politician.',1],['A hero suffers because of his pride.',0],['Written by Aristophanes',1],['Written by Sophocles',0]]},
+  {type:'gap',h:'The festival of Dionysus',bank:['Athens','Dionysus','City Dionysia','15,000','daylight','prize'],items:[['Greek theatre began in ___.','Athens'],['Plays honoured ___, the god of wine and theatre.','Dionysus'],['The festival was called the ___.','City Dionysia'],['The winning writer won a ___ and great fame.','prize'],['The Theatre of Dionysus held around ___ people.','15,000'],['Plays were performed in ___.','daylight']]},
+  {type:'tf',h:'True or false?',items:[['Women acted in Greek tragedies.',false],['A tragedy had only three actors.',true],['Masks had big features so the back rows could see them.',true],['Greek theatres had roofs.',false],['The chorus sang and danced in the orchestra.',true]]},
+  {type:'write',h:'Design a mask',qs:['Choose a character: a tragic hero, a sad queen, a funny old man, or a god. Who is your character?','Describe your mask in at least four sentences: its expression, its eyes and mouth, its colours, and its hair or beard.','Explain how your mask would help the audience at the back of the theatre understand the character.']}
+ ],
+ quiz:{q:[
+  ['In which city did Greek theatre begin?','Athens','Sparta','Troy','Olympia'],
+  ['Which god was the theatre festival for?','Dionysus','Apollo','Athena','Zeus'],
+  ['What does theatron mean?','Seeing place','Dancing place','Hut','Side entrance'],
+  ['Where did the chorus sing and dance?','The orchestra','The skene','The theatron','The parodos'],
+  ['Who played the female characters?','Men','Women','Children','The chorus only'],
+  ['How many actors were there in a tragedy?','Three','One','Twelve','Fifteen'],
+  ['Which writer wrote comedies?','Aristophanes','Sophocles','Euripides','Aeschylus'],
+  ['Why were theatres built into hillsides?','So everyone could see and hear','To keep the rain off','To hide from enemies','To save money on stone'],
+  ['What was the skene?','A building behind the stage','The audience seats','A mask','A song'],
+  ['Masks were made of...','linen, cork or wood','gold','marble','iron']]},
+ extend:[
+  {h:'The Theatre of Epidaurus',p:'Where is it? How many people could it seat? Why is it famous for its sound?'},
+  {h:'A famous playwright',p:'Choose Aeschylus, Sophocles, Euripides or Aristophanes. Write five facts about him and name two of his plays.'},
+  {h:'The flying crane',p:'Search for the “mechane” or “deus ex machina”. Explain what this machine was and why it was used to show gods in plays.'},
+  {h:'Write a comedy scene',p:'Write a short, funny scene (8 to 10 lines) between two characters and a chorus. Set it out like a script, with each speaker’s name before their lines.'},
+  {h:'Advertise the festival',p:'Design a poster for the City Dionysia: when and where it is, which god it honours, and why people should come.'},
+  {h:'Make a tragedy mask',p:'You need a paper plate or thin card, scissors, a pencil, string or elastic, glue and colours. 1. Cut an oval to fit your face. 2. Sketch the eyes, nose and mouth. 3. Cut out eye holes (ask an adult to help). 4. Add bold eyebrows slanting down and a large mouth turned down at the corners. 5. Colour it: tragedy masks were often pale with dark features. 6. Attach string, or tape it to a stick. Make the features big so they can be seen from far away.'}
+ ]},
+
+/* ---------------- 10 DEMOCRACY ---------------- */
+{id:'democracy',title:'Athenian democracy',sub:'Rule by the people?',when:'November',icon:'shard',col:'#3f9a3a',
+ intro:'Democracy began in Athens. Find out what it means, who could vote, how the Assembly and Council worked, and how the Athenians stopped any one man becoming too powerful.',
+ learn:[
+  {t:'html',h:'Part 1: Rule by the people',html:'<div class="eq"><span><b>demos</b><i>the people</i></span><em>+</em><span><b>kratos</b><i>power</i></span><em>=</em><span><b>democracy</b><i>power to the people</i></span></div>'},
+  {t:'facts',h:'',items:[['Athens','A city in Greece. In the 5th century BCE (the 400s BCE) it was one of the most powerful cities in the Greek world.'],['Before democracy','Athens was ruled by a small group of rich, noble families. Sometimes one man took all the power for himself. The Greeks called a man like this a tyrant.'],['A new idea','In 508 BCE an Athenian called Cleisthenes changed the way the city was run. He gave power to the people.'],['Direct democracy','The citizens of Athens voted on every important decision themselves. They did not choose politicians to decide for them.']]},
+  {t:'facts',h:'Part 2: Who could vote?',items:[['Citizens','Only citizens could vote. A citizen had to be a man, aged 18 or over, whose mother and father were both Athenian.'],['Women','Could not vote or speak in the Assembly, even if they were Athenian.'],['Slaves','There were many slaves in Athens. They had no say at all.'],['Metics','People from other cities who lived and worked in Athens. They paid taxes, but they could not vote.']]},
+  {t:'tool',name:'oneineight'},
+  {t:'facts',h:'Part 3: The Assembly and the Council',items:[['The Assembly (ekklesia)','The meeting where citizens made the big decisions, such as new laws, war and peace. It met on a hill called the Pnyx about 40 times a year.'],['Anyone could speak','A herald asked “Who wishes to speak?” Any citizen could stand up and give his opinion.'],['Voting','Citizens usually voted by raising their hands. The side with the most hands won.'],['The Council (boule)','500 citizens who prepared the business for the Assembly. They were picked by lot, which means by chance, like a lucky dip. Each member served for one year.'],['Why the lot','The Athenians thought it was fairer than an election, because rich and famous men could not win just by being popular.']]},
+  {t:'facts',h:'Part 4: Juries and ostracism',items:[['The law courts','There were no professional judges. Large juries of ordinary citizens, often 201 or 501 men, decided each case. Jurors were paid, so poorer citizens could take part.'],['Ostracism','Once a year the Athenians could vote to send one man away from Athens for ten years. This stopped any one man from becoming too powerful, like a tyrant.'],['The ostrakon','Each citizen scratched a name on a piece of broken pottery called an ostrakon. If there were at least 6,000 votes, the man with the most votes had to leave.'],['Aristides “the Just”','A man who could not write asked Aristides to write “Aristides” on his ostrakon for him. He said he was tired of hearing everyone call him “the Just”. Aristides wrote his own name.']]},
+  {t:'tool',name:'assembly'},
+  {t:'tool',name:'lot'}
+ ],
+ words:[['demos','the people'],['kratos','power'],['democracy','power to the people'],['tyrant','one man who takes all the power for himself'],['citizen','a man aged 18 or over with Athenian parents, who could vote'],['metic','someone from another city who lived and worked in Athens'],['ekklesia','the Assembly, where citizens made big decisions'],['Pnyx','the hill where the Assembly met'],['boule','the Council of 500'],['lot','choosing by chance, like a lucky dip'],['ostrakon','a piece of broken pottery used as a vote'],['ostracism','a vote to send a man away from Athens for ten years']],
+ think:[
+  {k:'q',q:'Who makes the rules in your school? Should pupils have a say in the rules?'},
+  {k:'scale',q:'Was it fair that women could not vote?',l:'Fair',r:'Unfair'},
+  {k:'pick',q:'Would you rather people were chosen by lot or by a vote?',opts:['By lot','By a vote']},
+  {k:'q',q:'Why did the Athenians want a way to stop one man becoming too powerful?',help:'Think back to Part 1. Who ruled Athens before democracy?'},
+  {k:'pick',q:'In Athens, citizens voted on every decision themselves. In the UK we vote for MPs. Which is better?',opts:['Voting on everything ourselves','Voting for MPs to decide']},
+  {k:'big',q:'Was Athenian democracy really “rule by the people”?',starters:['In some ways it was, because...','However,...','Overall, I think... because...'],help:'Use these ideas: the Assembly, anyone could speak, the lot, juries, ostracism, women, slaves, metics, 1 in 8 people.'}
+ ],
+ practise:[
+  {type:'sort',h:'Could they vote in Athens?',cats:['Could vote','Could not vote'],items:[['An Athenian man aged 30',0],['An Athenian woman',1],['A slave',1],['A metic who pays taxes',1],['An Athenian man aged 18',0],['A 12-year-old Athenian boy',1]]},
+  {type:'match',h:'Key words',pairs:[['demos','the people'],['kratos','power'],['tyrant','one man with all the power'],['metic','a foreigner living in Athens'],['boule','the Council of 500'],['ostrakon','a piece of broken pottery used as a vote']]},
+  {type:'gap',h:'Fill in the gaps',bank:['Cleisthenes','Pnyx','hands','lot','ten','6,000','30,000'],items:[['In 508 BCE ___ gave power to the people.','Cleisthenes'],['The Assembly met on a hill called the ___.','Pnyx'],['Citizens usually voted by raising their ___.','hands'],['The Council was chosen by ___.','lot'],['A man who was ostracised was sent away for ___ years.','ten'],['Ostracism needed at least ___ votes.','6,000'],['About ___ men could vote.','30,000']]},
+  {type:'write',h:'Then and now',qs:['Give two ways Athenian democracy is similar to democracy in the UK today.','Give two ways Athenian democracy is different from democracy in the UK today.','After the class vote: what was the result? Did everyone get a fair chance to speak?','How many people in our class could have voted in ancient Athens? Why?']},
+  {type:'write',h:'Exit ticket: 3, 2, 1',qs:['Three facts you learned today about Athenian democracy','Two Greek words from today and what they mean','One question you still have about democracy']}
+ ],
+ quiz:{q:[
+  ['What does democracy mean?','Power to the people','Rule by one man','Rule by the rich','Power to the gods'],
+  ['Who gave power to the people in 508 BCE?','Cleisthenes','Pericles','Aristides','Solon'],
+  ['Who could vote in Athens?','Men aged 18+ with Athenian parents','All adults','Anyone who paid taxes','Only rich men'],
+  ['What was a metic?','A foreigner living in Athens','A slave','A judge','A herald'],
+  ['About what fraction of people could vote?','1 in 8','1 in 2','All of them','1 in 100'],
+  ['Where did the Assembly meet?','On the Pnyx','In the Parthenon','At Olympia','In the theatre'],
+  ['How was the Council chosen?','By lot','By election','By the richest families','By the gods'],
+  ['What was written on an ostrakon?','The name of a man to send away','A law','A prayer','A tax bill'],
+  ['How long did ostracism last?','Ten years','One year','For ever','One month'],
+  ['Why were jurors paid?','So poorer citizens could take part','To stop cheating','Because it was a hard job','To pay for the courts'],
+  ['What did the herald ask at the Assembly?','Who wishes to speak?','Who is guilty?','Who is the king?','Who wants to fight?'],
+  ['Who wrote his own name on an ostrakon?','Aristides','Cleisthenes','Pericles','Socrates']]},
+ extend:[
+  {h:'Pericles',p:'Who was Pericles? Write five facts about him and what he did for Athens.'},
+  {h:'The kleroterion',p:'What was this machine, and how did the Athenians use it to choose people by lot?'},
+  {h:'Real ostraka',p:'Search for ostraka found in Athens. Whose names were written on them? Write about one of these men.'},
+  {h:'Make an ostrakon',p:'Choose a character from Greek myth who you think caused too much trouble. Draw an ostrakon with their name on it and explain your choice.'},
+  {h:'A speech for the Assembly',p:'Write a speech of at least six sentences to persuade the Assembly to agree with an idea of your own.'}
+ ]},
+
+/* ---------------- 11 OLYMPICS ---------------- */
+{id:'olympics',title:'The ancient Olympic Games',sub:'Sport, Zeus and a crown of olive leaves',when:'December',icon:'wreath',col:'#e8a317',
+ intro:'Where and why were the Games held? What were the events? What did the winners get? Were the Games fair?',
+ learn:[
+  {t:'facts',h:'Where and when?',items:[['Olympia','A holy place in southern Greece, sacred to Zeus.'],['776 BCE','The first recorded Games.'],['Every four years','The gap between Games was called an Olympiad.'],['For Zeus','The Games honoured the king of the gods.']]},
+  {t:'timeline',items:[['776 BCE','The first recorded Games at Olympia'],['c. 435 BCE','A giant gold and ivory statue of Zeus is made for his temple'],['c. 393 CE','The ancient Games come to an end'],['1896 CE','The first modern Olympics, in Athens']]},
+  {t:'facts',h:'The sacred truce',items:[['Heralds','Heralds travelled all over Greece to announce that the Games were coming.'],['A truce','A truce was announced, so athletes and visitors could travel to Olympia safely.'],['Fines','Anyone who broke the truce was fined. Even the powerful city of Sparta was once punished.']]},
+  {t:'facts',h:'Who could take part?',items:[['Free Greek men and boys','could compete.'],['Non-Greeks and enslaved people','could not compete.'],['Married women','were not allowed to watch.'],['Girls','ran races at a different festival, for the goddess Hera.'],['Kyniska','A princess from Sparta, she won the chariot race in 396 BCE, because she owned the horses!']]},
+  {t:'facts',h:'The events',items:[['Stadion','A sprint of one length of the stadium: about 192 metres.'],['Pentathlon','Five events in one: running, long jump, discus, javelin and wrestling. Long jumpers swung heavy weights called halteres to jump further.'],['Wrestling','Throw your opponent to the ground three times.'],['Boxing','Leather straps were wrapped round the hands.'],['Pankration','Boxing and wrestling mixed, with almost no rules!'],['Chariot race','Four horses, twelve laps of the racecourse.']]},
+  {t:'timeline',h:'A five-day festival (our best guess: no ancient writer gives the full timetable)',items:[['Day 1','Oaths to Zeus. Contests for heralds and trumpeters.'],['Day 2','Chariot and horse races. The pentathlon.'],['Day 3','100 oxen sacrificed to Zeus. Boys’ events.'],['Day 4','Running, wrestling, boxing, pankration, race in armour.'],['Day 5','Prizes for the winners, and a feast.']]},
+  {t:'facts',h:'What did the winners get?',items:[['At Olympia','A crown of olive leaves, cut from Zeus’s holy olive tree.'],['Back home','A statue, poems written about them, free meals for life (in Athens), and fame: everyone knew their name.']]},
+  {t:'facts',h:'Cheats!',items:[['The oath','Athletes swore to Zeus that they would not cheat.'],['The fine','Cheats had to pay a lot of money.'],['The statues','The money paid for bronze statues of Zeus, called Zanes. Each had the cheat’s name on it.'],['388 BCE','A boxer called Eupolus paid his opponents to lose. He was caught.'],['67 CE: Nero','The Roman emperor entered the chariot race with ten horses. He fell out and did not finish, but the judges still crowned him winner! After he died, his win was removed from the list.']]},
+  {t:'table',h:'Then and now',head:['','Ancient','Modern'],rows:[['Where?','always at Olympia','a different city each time'],['Who?','free Greek men and boys','men and women from almost every country'],['Prize?','a crown of olive leaves','gold, silver and bronze medals'],['Why?','to honour Zeus','sport and friendship between nations']],note:'The Olympic torch relay is not ancient. It started in 1936.'},
+  {t:'facts',h:'Why did the ancient Games end?',items:[['Emperor Theodosius','By the late 300s CE, Greece was part of the Roman Empire, ruled by Emperor Theodosius.'],['A new main religion','Theodosius made Christianity the main religion of the Empire. He banned sacrifices and festivals for the old gods.'],['A festival for Zeus','The Olympics were a religious festival for Zeus, so they came to an end, probably around 393 CE. Historians are not completely sure of the date.']]}
+ ],
+ words:[['Olympia','the holy site of Zeus where the Games were held'],['Olympiad','the four years between Games'],['truce','an agreement to stop fighting'],['stadion','a sprint of about 192 metres'],['pentathlon','five events in one'],['pankration','boxing and wrestling mixed'],['halteres','weights swung by long jumpers'],['Zanes','bronze statues of Zeus paid for by cheats’ fines'],['oath','a solemn promise to a god']],
+ think:[
+  {k:'q',q:'Why do you think the Greeks held the Games to honour a god, not just for fun?',help:'What did the Greeks hope Zeus would do for them?'},
+  {k:'scale',q:'Was it fair that women could not compete? Why might the Greeks have made this rule?',l:'Fair',r:'Unfair',help:'Who held power in Greek cities? What did people expect women to do?'},
+  {k:'q',q:'The prize was only a crown of leaves. So why did athletes want to win so badly?',help:'What happened when a winner went home?'},
+  {k:'judge',q:'You be the judge: fair or unfair?',items:['Eupolus pays his opponents to lose.','Nero wins without finishing the race.','Only Greeks are allowed to take part.','Everyone can travel safely to the Games because of the truce.']},
+  {k:'q',q:'The Games ended because they were a festival for Zeus. But did the sport have to end too? What are sports good for?'},
+  {k:'big',q:'Were the ancient Olympics more about sport or about religion?',starters:['I think the Games were more about... because...','On the other hand,...','Overall,...'],help:'Religion: held for Zeus; 100 oxen sacrificed; oaths to Zeus. Sport: races and contests; training; prizes and fame.'}
+ ],
+ practise:[
+  {type:'gap',h:'Where and when?',bank:['Zeus','truce','Olympia','four','776'],items:[['The Games were held at ___, a holy place in southern Greece.','Olympia'],['The first recorded Games were in ___ BCE.','776'],['The Games were held every ___ years.','four'],['They honoured the god ___, king of the gods.','Zeus'],['A ___ meant athletes and visitors could travel safely.','truce']]},
+  {type:'tf',h:'Who could take part?',items:[['Free Greek men and boys could compete.',true],['Enslaved people could compete.',false],['Married women could watch the Games.',false],['Girls ran races at a festival for Hera.',true],['Kyniska won the chariot race because she owned the horses.',true]]},
+  {type:'match',h:'Match each event to its description',pairs:[['Stadion','a sprint of about 192 metres'],['Pentathlon','five events in one'],['Wrestling','throw your opponent to the ground three times'],['Boxing','leather straps wrapped round the hands'],['Pankration','boxing and wrestling mixed'],['Chariot race','four horses, twelve laps']]},
+  {type:'order',h:'Put the dates in order',items:['776 BCE: the first recorded Games','c. 435 BCE: the gold and ivory statue of Zeus','396 BCE: Kyniska wins the chariot race','388 BCE: Eupolus is caught cheating','67 CE: Nero “wins” the chariot race','c. 393 CE: the ancient Games end','1896 CE: the first modern Olympics']},
+  {type:'sort',h:'Ancient or modern?',cats:['Ancient','Modern','Both'],items:[['Held every four years',2],['A crown of olive leaves',0],['Gold, silver and bronze medals',1],['Always held at Olympia',0],['The torch relay',1],['Honouring Zeus',0],['Women compete',1]]}
+ ],
+ quiz:{q:[
+  ['Where were the ancient Games held?','Olympia','Athens','Sparta','Delphi'],
+  ['When were the first recorded Games?','776 BCE','1896 CE','393 CE','508 BCE'],
+  ['Which god did the Games honour?','Zeus','Apollo','Hera','Poseidon'],
+  ['What was the stadion?','A sprint of about 192 metres','A wrestling match','A chariot race','A throwing event'],
+  ['How many events were in the pentathlon?','Five','Three','Seven','Ten'],
+  ['What did winners receive at Olympia?','A crown of olive leaves','A gold medal','A bag of silver','A new chariot'],
+  ['Who won the chariot race in 396 BCE?','Kyniska','Nero','Eupolus','Theodosius'],
+  ['What were the Zanes?','Statues of Zeus paid for by cheats','Judges','Weights for jumping','Olive crowns'],
+  ['What was strange about Nero’s win?','He did not finish the race','He had no horses','He was not a Roman','He cheated with poison'],
+  ['Why did the ancient Games end?','Theodosius banned festivals for the old gods','An earthquake destroyed Olympia','Nobody wanted to compete','Sparta conquered Olympia'],
+  ['What did long jumpers swing to jump further?','Halteres','Javelins','Discuses','Ropes'],
+  ['What was the four-year gap between Games called?','An Olympiad','A truce','A stadion','A pentathlon']]},
+ extend:[
+  {h:'The statue of Zeus',p:'The statue of Zeus at Olympia was one of the Seven Wonders of the Ancient World. Who made it? What was it made of? What happened to it?'},
+  {h:'Your own event',p:'Invent a new event for the ancient Games. Explain the rules, how the winner is chosen, and why Zeus would approve.'},
+  {h:'A victory poem',p:'Winners had poems written about them. Write a short poem for a winner at Olympia: who they are, which event they won, and how their city welcomes them home.'}
+ ]}
+];
+
+</script>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+const T=window.TOPICS,G=window.GODS,L=window.LETTERS;
+/* storage */
+let S={quiz:{},done:{},ans:{}};
+try{const r=localStorage.getItem('y7greeks');if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem('y7greeks',JSON.stringify(S))}catch(e){}};
+const ans=(k,v)=>{if(v===undefined)return S.ans[k]??'';S.ans[k]=v;save()};
+
+const ICON={
+ bolt:'<path d="M27 4L10 27h11l-4 17 21-25H26z" fill="currentColor"/>',
+ flame:'<path d="M24 4c3 8 13 12 13 25a13 13 0 0 1-26 0c0-7 4-10 6-14 1 4 3 6 5 6-2-6 0-12 2-17z" fill="currentColor"/>',
+ owl:'<path d="M10 8l6 6a14 14 0 0 1 16 0l6-6v20a14 14 0 0 1-28 0z" fill="currentColor"/><circle cx="18" cy="22" r="5" fill="#fff"/><circle cx="30" cy="22" r="5" fill="#fff"/><circle cx="18" cy="22" r="2"/><circle cx="30" cy="22" r="2"/><path d="M22 28l2 4 2-4z" fill="#ffc43d"/>',
+ snake:'<path d="M8 38c8 0 8-10 16-10s8 10 16 10M8 24c8 0 8-10 16-10s8 10 16 10" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="41" cy="24" r="3" fill="currentColor"/>',
+ web:'<g fill="none" stroke="currentColor" stroke-width="2.5"><path d="M24 4v40M4 24h40M10 10l28 28M38 10L10 38"/><path d="M24 12l8.5 3.5L36 24l-3.5 8.5L24 36l-8.5-3.5L12 24l3.5-8.5z"/><path d="M24 18l4.2 1.8L30 24l-1.8 4.2L24 30l-4.2-1.8L18 24l1.8-4.2z"/></g>',
+ eye:'<path d="M4 24s8-12 20-12 20 12 20 12-8 12-20 12S4 24 4 24z" fill="currentColor"/><circle cx="24" cy="24" r="8" fill="#fff"/><circle cx="24" cy="24" r="4"/>',
+ helmet:'<path d="M24 6c-9 0-15 7-15 17v19h9V31h-4v-6h20v6h-4v11h9V23c0-10-6-17-15-17z" fill="currentColor"/><path d="M24 6c2-4 10-4 14 0-4 0-8 2-10 5" fill="#ffc43d"/>',
+ alpha:'<text x="24" y="37" text-anchor="middle" font-family="Noto Sans,serif" font-size="34" font-weight="700" fill="currentColor">Α</text>',
+ mask:'<path d="M8 8h32v14c0 11-7 20-16 20S8 33 8 22z" fill="currentColor"/><path d="M14 20q4-4 8 0M26 20q4-4 8 0M16 32q8 -7 16 0" style="stroke:var(--c)" stroke-width="3.5" fill="none" stroke-linecap="round"/>',
+ shard:'<path d="M8 14l14-8 18 6 2 18-10 12-18-2-8-12z" fill="currentColor"/><path d="M15 21h18M15 27h14" style="stroke:var(--c)" stroke-width="3" stroke-linecap="round"/>',
+ wreath:'<g fill="currentColor"><path d="M24 42C10 38 6 26 9 12" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 42c14-4 18-16 15-30" fill="none" stroke="currentColor" stroke-width="3"/>'+[[8,16],[8,24],[11,31],[16,37]].map(([x,y])=>`<ellipse cx="${x+3}" cy="${y}" rx="5" ry="2.6" transform="rotate(-40 ${x+3} ${y})"/><ellipse cx="${45-x-3}" cy="${y}" rx="5" ry="2.6" transform="rotate(40 ${45-x-3} ${y})"/>`).join('')+'</g>'
+};
+const icon=k=>`<svg viewBox="0 0 48 48" aria-hidden="true">${ICON[k]||''}</svg>`;
+
+/* exercise count per topic */
+const exKeys=t=>t.practise.map((e,i)=>t.id+':p'+i).filter((k,i)=>!['write','tool','letters'].includes(t.practise[i].type));
+function stars(t){const ks=exKeys(t),d=ks.filter(k=>S.done[k]).length,q=S.quiz[t.id]||0;
+ const n=(d>0?1:0)+(ks.length&&d===ks.length?1:0)+(q>=80?1:0);return `<span class="stars" aria-label="${n} of 3 stars">${[0,1,2].map(i=>`<i class="${i<n?'on':''}"></i>`).join('')}</span>`}
+
+/* ---------- HOME ---------- */
+function scene(){
+ const cols=[0,1,2,3,4,5].map(i=>`<rect x="${488+i*26}" y="128" width="13" height="58" fill="#fff"/>`).join('');
+ const waves=[0,1,2,3,4,5,6,7,8,9].map(i=>`<path d="M${i*90-20} ${282+(i%2)*14}q22-12 44 0t44 0" stroke="#fff" stroke-width="4" fill="none" opacity=".7"/>`).join('');
+ return `<svg class="scene" viewBox="0 0 800 380" role="img" aria-label="A sunny Greek bay with a temple on a hill and a ship at sea">
+ <rect width="800" height="380" fill="#8fd0ff"/><circle cx="130" cy="92" r="54" fill="#ffc43d"/>
+ ${[0,1,2,3,4,5,6,7,8,9,10,11].map(i=>`<rect x="126" y="12" width="8" height="22" rx="4" fill="#ffc43d" transform="rotate(${i*30} 130 92)"/>`).join('')}
+ <path d="M240 70q20-24 46-8 24-16 44 6 22 0 22 18H230q-10-16 10-16z" fill="#fff" opacity=".9"/>
+ <path d="M380 236c40-90 120-140 220-150 90 10 160 60 200 150z" fill="#6fbf5a"/><path d="M380 236c60-60 150-90 230-90s140 40 190 90z" fill="#4fa64a"/>
+ <path d="M478 126l76-36 76 36z" fill="#ffc43d"/><rect x="474" y="122" width="160" height="8" fill="#fff"/>${cols}<rect x="470" y="186" width="168" height="10" fill="#fff"/><rect x="462" y="196" width="184" height="8" fill="#e9e1cf"/>
+ <rect y="230" width="800" height="150" fill="#1667c4"/><rect y="230" width="800" height="16" fill="#3d8ae0"/>${waves}
+ <g transform="translate(150 196)"><path d="M0 52h150l-24 30H22z" fill="#e0582b"/><path d="M14 52h122" stroke="#1b2a3d" stroke-width="4"/>${[30,52,74,96,118].map(x=>`<circle cx="${x}" cy="64" r="5" fill="#fff"/>`).join('')}<rect x="72" y="-40" width="6" height="92" fill="#7a4b26"/><path d="M78 -36c40 10 46 60 0 76z" fill="#fff"/><path d="M78 -30c30 10 34 50 0 62" fill="none" stroke="#e0582b" stroke-width="5"/><path d="M150 52c14-4 20-14 20-24" stroke="#e0582b" stroke-width="6" fill="none"/></g>
+ <g fill="#3f8a35"><path d="M690 236c-6-40 6-70 20-92" stroke="#7a4b26" stroke-width="7" fill="none"/>${[[700,150],[714,166],[690,170],[724,148],[706,186],[682,190]].map(([x,y],i)=>`<ellipse cx="${x}" cy="${y}" rx="18" ry="7" transform="rotate(${i%2?30:-30} ${x} ${y})"/>`).join('')}<circle cx="712" cy="176" r="4" fill="#1b2a3d"/><circle cx="694" cy="160" r="4" fill="#1b2a3d"/></g>
+ </svg>`}
+function home(){
+ return `<section class="hero band"><div class="wrap"><div><h1>Year 7 Classics: the ancient Greeks</h1><p>Gods and goddesses, heroes and monsters, the Trojan War, the Greek alphabet, theatre, democracy and the Olympic Games. Each topic has the story, key words, questions to think about, exercises, a quiz and extension tasks.</p><div class="cta"><a class="btn" href="#${T[0].id}">Start with the gods</a><a class="btn sun" href="#bigquiz">Take the big quiz</a></div></div>${scene()}</div></section>
+ <section class="band"><div class="wrap"><h2 class="sec-h">Topics</h2><div class="grid">${T.map((t,i)=>`<a class="tile" href="#${t.id}" style="--c:${t.col}"><span class="num">${i+1}</span><span class="ic">${icon(t.icon)}</span><h3>${esc(t.title)}</h3><p>${esc(t.sub)}</p><span class="meta"><span>Topic ${i+1}</span>${stars(t)}</span></a>`).join('')}</div>
+ <p class="note">Stars: one for starting the exercises, one for finishing them all, one for scoring 80% or more in the topic quiz.</p></div></section>`}
+
+/* ---------- LEARN BLOCKS ---------- */
+let teachSlides=[];
+function godCard(n){const g=G[n];return `<article class="god"><div class="gt"><h3>${n}</h3><span>${g.el}</span></div><dl><div><dt>Roman name</dt><dd>${g.roman}</dd></div><div><dt>God or goddess of</dt><dd>${g.of}</dd></div><div><dt>Symbols</dt><dd>${g.sym}</dd></div><div><dt>Key fact or myth</dt><dd>${g.fact}</dd></div></dl></article>`}
+function theatreSvg(lab){
+ const L2=lab?['A','B','C','D','E']:['theatron','orchestra','skene','proskenion','parodos'];
+ return `<svg class="thsvg" viewBox="0 0 560 420" role="img" aria-label="Plan of a Greek theatre seen from above">
+ <path d="M40 260A240 240 0 0 1 520 260L420 260A140 140 0 0 0 140 260z" fill="#e9d7b5" stroke="#b89a66" stroke-width="3"/>
+ ${[160,180,200,220].map(r=>`<path d="M${280-r} 260A${r} ${r} 0 0 1 ${280+r} 260" fill="none" stroke="#b89a66" stroke-width="2"/>`).join('')}
+ <circle cx="280" cy="260" r="92" fill="#f6e7c8" stroke="#b89a66" stroke-width="3"/>
+ <rect x="150" y="356" width="260" height="16" fill="#d9a066"/><rect x="130" y="372" width="300" height="40" fill="#a8683a"/>
+ <path d="M60 300h80" stroke="#1667c4" stroke-width="6" stroke-linecap="round" marker-end="url(#ar)"/><path d="M500 300h-80" stroke="#1667c4" stroke-width="6" stroke-linecap="round" marker-end="url(#ar)"/>
+ <defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5 0 10z" fill="#1667c4"/></marker></defs>
+ ${[[280,70,L2[0]],[280,262,L2[1]],[280,397,L2[2]],[480,364,L2[3]],[60,330,L2[4]]].map(([x,y,t])=>`<g><rect x="${x-(lab?18:58)}" y="${y-18}" width="${lab?36:116}" height="30" rx="15" fill="#1b2a3d"/><text x="${x}" y="${y+3}" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="16" fill="#fff">${t}</text></g>`).join('')}
+ <path d="M440 364h-30" stroke="#1b2a3d" stroke-width="3"/></svg>`}
+function block(b,t,bi){
+ const h=b.h?`<h2>${esc(b.h)}</h2>`:'';
+ switch(b.t){
+ case 'html':return `<section class="blk">${h}${b.html}</section>`;
+ case 'part':return `<section class="blk part"><div><div class="pn">PART ${b.n} OF ${b.of}</div><h3>${esc(b.h)}</h3><ul>${b.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>${b.kw?`<div class="kw"><small>Key word</small><b>${esc(b.kw[0])}</b>${esc(b.kw[1])}</div>`:''}</section>`;
+ case 'facts':return `<section class="blk">${h}<div class="cards">${b.items.map(([a,c])=>`<div class="fact"><b>${esc(a)}</b><p>${esc(c)}</p></div>`).join('')}</div></section>`;
+ case 'gods':return `<section class="blk"><div class="bar"><button class="btn sm ghost" data-hidegods>Hide the details to test yourself</button></div><div class="gods">${b.names.map(godCard).join('')}</div></section>`;
+ case 'read':return `<section class="blk read"><h3>${esc(b.h)}</h3><ol>${b.paras.map(p=>`<li>${p}</li>`).join('')}</ol><div class="qs"><b class="f" style="font-size:20px">Questions</b>${b.qs.map((q,i)=>{const k=`${t.id}:r${bi}:${i}`;return `<div class="qrow"><label for="${k}"><span class="tag">${esc(q[0])}</span>${esc(q[1])}</label><textarea id="${k}" data-k="${k}" placeholder="Answer in a full sentence">${esc(ans(k))}</textarea></div>`}).join('')}</div></section>`;
+ case 'alpha':return `<section class="blk"><h2>The 24 letters</h2><div class="alpha">${L.map(l=>`<div class="lt"><div class="gr">${l[0]} ${l[1]}</div><b>${l[2]}</b><small>sound: ${l[3]}<br>English: ${l[4]}</small></div>`).join('')}</div></section>`;
+ case 'theatre':return `<section class="blk"><h2>Part 2: The theatre building</h2><div class="two"><div>${theatreSvg(false)}</div><div class="cards" style="grid-template-columns:1fr">${[['theatron (“seeing place”)','Rows of stone seats built into a hillside, so everyone could see.'],['orchestra (“dancing place”)','The round, flat space where the chorus sang and danced.'],['skene (“hut” or “tent”)','A building behind the orchestra. Actors changed costume inside it, and it was painted as a background.'],['proskenion','The raised stage in front of the skene, where the actors performed.'],['parodos','The side entrances, used by the chorus and the audience.'],['Open-air','There was no roof. The shape of the theatre carried the actors’ voices to the back rows.']].map(([a,c])=>`<div class="fact"><b>${a}</b><p>${c}</p></div>`).join('')}</div></div></section>`;
+ case 'timeline':return `<section class="blk">${h}<ol class="tl">${b.items.map(([a,c])=>`<li><b>${esc(a)}</b>${esc(c)}</li>`).join('')}</ol></section>`;
+ case 'table':return `<section class="blk">${h}<div class="scroll"><table class="t"><thead><tr>${b.head.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r=>`<tr>${r.map((c,i)=>i?`<td>${esc(c)}</td>`:`<th>${esc(c)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>${b.note?`<p class="note">${esc(b.note)}</p>`:''}</section>`;
+ case 'tool':return `<section class="blk">${tool(b.name,t)}</section>`;
+ }return ''}
+
+/* ---------- TOOLS ---------- */
+const PRE=[['mega','great'],['micro','small'],['poly','many'],['pan','all'],['auto','self'],['dys','evil'],['phil','loving'],['mis','hating'],['hydro','water'],['pyro','fire'],['cryo','cold'],['chrono','time'],['helio','sun'],['aero','air'],['nycto','night'],['mono','one']];
+const SUF=[['phonos','killer'],['kratos','power'],['drakon','dragon or serpent'],['anthropos','man'],['pous','foot'],['morph','shape'],['gonos','born of'],['demos','people'],['theos','god'],['zoon','living creature']];
+function tool(n,t){
+ if(n==='greekname')return `<div class="tool"><h3>Write your name in Greek letters</h3><p>Type a name. Some English sounds have no Greek letter, so the nearest one is used (h is dropped, j becomes ι, v becomes β, w becomes ου).</p><input type="text" id="gname" placeholder="Type a name, e.g. Sophia" value="${esc(ans('gname'))}"><div class="bar" style="margin-top:10px"><button class="chip on" data-gcase="low">lower case</button><button class="chip" data-gcase="cap">CAPITALS</button></div><div class="gout gr" id="gout"></div></div>`;
+ if(n==='monster')return `<div class="tool"><h3>Create your own Greek monster</h3><p>Odysseus needs one more challenge. Build a Greek name for your monster, then plan it.</p><div class="row"><label class="l" for="mp">Start of the name</label><select id="mp">${PRE.map((p,i)=>`<option value="${i}">${p[0]}- (${p[1]})</option>`).join('')}</select></div><div class="row"><label class="l" for="ms">End of the name</label><select id="ms">${SUF.map((p,i)=>`<option value="${i}">-${p[0]} (${p[1]})</option>`).join('')}</select></div><div class="mname" id="mname"></div><p id="mmean" class="note"></p><p class="note">Examples: Heliophonos (the sun killer), Aerogonos (born of air), Pandrakon (the all-dragon).</p>${['Where does your monster live? (a stormy island, deep underwater, a dark cave or volcano, among the clouds?)','What does it look like? Use adjectives and similes: “Its eyes burned like torches...”','What powers does it have? Does it speak, sing or trick?','What human weakness does it represent? (fear, pride, temptation, greed, anger, curiosity)','How does Odysseus face it? Does he use strength or cleverness?','What lesson does the story teach?'].map((q,i)=>{const k='mon:'+i;return `<div class="qrow"><label for="${k}">${q}</label><textarea id="${k}" data-k="${k}">${esc(ans(k))}</textarea></div>`}).join('')}</div>`;
+ if(n==='oneineight'){const p=d=>`<svg viewBox="0 0 20 34"><circle cx="10" cy="6" r="5" fill="${d}"/><path d="M2 34V18a8 8 0 0 1 16 0v16z" fill="${d}"/></svg>`;return `<div class="tool"><h3>Only about 1 in every 8 people could vote</h3><div class="people" aria-hidden="true">${Array.from({length:40},(_,i)=>p(i%8===0?'#3f9a3a':'#cfd6de')).join('')}</div><p><b style="color:#3f9a3a">Green</b> = a citizen who could vote. About 30,000 men could vote, out of about 250,000 people living in Athens and the land around it.</p></div>`}
+ if(n==='assembly')return `<div class="tool"><h3>Class Assembly</h3><p>The herald reads out the proposal and asks: “Who wishes to speak?” Speak politely, one person at a time, and listen to both sides. Then everyone votes by raising their hand.</p><input type="text" id="prop" value="${esc(ans('prop')||'Every Friday, our class should have ten extra minutes of break.')}"><div class="tally" style="margin-top:12px"><div style="background:#3f9a3a"><b class="f">For</b><div class="n" id="vf">0</div><div class="bar" style="justify-content:center"><button class="btn sm sun" data-v="f" data-d="1">+1</button><button class="btn sm ghost" data-v="f" data-d="-1">−1</button></div></div><div style="background:#d23b3b"><b class="f">Against</b><div class="n" id="va">0</div><div class="bar" style="justify-content:center"><button class="btn sm sun" data-v="a" data-d="1">+1</button><button class="btn sm ghost" data-v="a" data-d="-1">−1</button></div></div></div><p class="f" id="vres" style="font-size:24px;margin-top:12px"></p></div>`;
+ if(n==='lot')return `<div class="tool"><h3>Choose by lot</h3><p>The Athenians chose the Council by lot, like a lucky dip, using a machine called a kleroterion. Type names below, one per line, then choose.</p><textarea id="lotnames" data-k="lotnames" style="min-height:110px">${esc(ans('lotnames'))}</textarea><div class="bar" style="margin-top:10px"><button class="btn" data-lot="1">Choose one</button><button class="btn ghost" data-lot="3">Choose three</button></div><div class="lotout" id="lotout"></div></div>`;
+ return ''}
+function toGreek(s,cap){
+ const D={th:'θ',ph:'φ',ps:'ψ',ch:'χ',ks:'ξ',ou:'ου',oo:'ου'},M={a:'α',b:'β',c:'κ',d:'δ',e:'ε',f:'φ',g:'γ',h:'',i:'ι',j:'ι',k:'κ',l:'λ',m:'μ',n:'ν',o:'ο',p:'π',q:'κ',r:'ρ',s:'σ',t:'τ',u:'υ',v:'β',w:'ου',x:'ξ',y:'υ',z:'ζ'};
+ let o='',w=s.toLowerCase();for(let i=0;i<w.length;i++){const two=w.slice(i,i+2);if(D[two]){o+=D[two];i++;continue}o+=M[w[i]]!==undefined?M[w[i]]:w[i]}
+ o=o.replace(/σ(?=$|[^α-ως])/g,'ς');return cap?o.toUpperCase():o}
+
+/* ---------- PRACTISE ---------- */
+function exercise(e,t,i){
+ const k=t.id+':p'+i,done=S.done[k]?'<span class="done">Completed</span>':'';
+ const head=`<h3><span>${esc(e.h)}</span>${done}</h3>`;
+ const chk=`<div class="bar" style="margin-top:12px"><button class="btn" data-check="${i}">Check my answers</button><button class="btn ghost" data-reset="${i}">Start again</button><span class="res" id="res${i}"></span></div>`;
+ if(e.type==='match'){const pairs=e.pairs.map(p=>[p[0],p[1]===null?G[p[0]].roman:p[1]]);const R=shuf([...new Set(pairs.map(p=>p[1]))]);
+  return `<div class="ex" data-i="${i}">${head}${shuf(pairs).map(p=>`<div class="row" data-a="${esc(p[1])}"><span class="l">${esc(p[0])}</span><select aria-label="${esc(p[0])}"><option value="">Choose…</option>${R.map(r=>`<option>${esc(r)}</option>`).join('')}</select></div>`).join('')}${chk}</div>`}
+ if(e.type==='sort')return `<div class="ex" data-i="${i}">${head}${shuf(e.items).map(([x,c])=>`<div class="row" data-a="${c}"><span class="l">${esc(x)}</span><div class="chips">${e.cats.map((n,j)=>`<button class="chip" data-pick="${j}">${esc(n)}</button>`).join('')}</div></div>`).join('')}${chk}</div>`;
+ if(e.type==='tf')return `<div class="ex" data-i="${i}">${head}${e.items.map(([x,c])=>`<div class="row" data-a="${c?0:1}"><span class="l">${esc(x)}</span><div class="chips"><button class="chip" data-pick="0">True</button><button class="chip" data-pick="1">False</button></div></div>`).join('')}${chk}</div>`;
+ if(e.type==='gap')return `<div class="ex" data-i="${i}">${head}<div class="bank">${shuf(e.bank).map(w=>`<span>${esc(w)}</span>`).join('')}</div>${e.items.map(([s,a])=>{const[p1,p2]=s.split('___');return `<div class="gap" data-a="${esc(a)}"><span>${esc(p1)}</span><input type="text" aria-label="Missing word"><span>${esc(p2)}</span></div>`}).join('')}${chk}</div>`;
+ if(e.type==='order'){let o=shuf(e.items.map((x,j)=>j));if(o.every((v,j)=>v===j))o.reverse();return `<div class="ex" data-i="${i}">${head}<p class="note" style="margin-top:0">Use the arrows to move each event up or down.</p><ol class="ord">${o.map(j=>`<li data-a="${j}"><button class="ib" data-mv="-1" aria-label="Move up">↑</button><button class="ib" data-mv="1" aria-label="Move down">↓</button><span>${esc(e.items[j])}</span></li>`).join('')}</ol>${chk}</div>`}
+ if(e.type==='translit')return `<div class="ex" data-i="${i}">${head}${e.items.map(([g,a])=>`<div class="row" data-a="${esc(a.join('|'))}"><span class="l gr" style="font-size:26px">${g}</span><input type="text" aria-label="${g} in English letters" autocapitalize="off"></div>`).join('')}${chk}</div>`;
+ if(e.type==='label'){const N=['theatron','orchestra','skene','proskenion','parodos'];return `<div class="ex" data-i="${i}">${head}<div class="two"><div>${theatreSvg(true)}</div><div>${['A','B','C','D','E'].map((l,j)=>`<div class="row" data-a="${N[j]}"><span class="l">${l}</span><select aria-label="Part ${l}"><option value="">Choose…</option>${shuf(N).map(n=>`<option>${n}</option>`).join('')}</select></div>`).join('')}</div></div>${chk}</div>`}
+ if(e.type==='write')return `<div class="ex">${head}${e.qs.map((q,j)=>{const kk=k+':'+j;return `<div class="qrow"><label for="${kk}">${j+1}. ${esc(q)}</label><textarea id="${kk}" data-k="${kk}">${esc(ans(kk))}</textarea></div>`}).join('')}<p class="note">Your answers save on this device.</p></div>`;
+ if(e.type==='letters')return `<div class="ex" id="ld">${head}<div id="ldq"></div></div>`;
+ if(e.type==='tool')return `<div class="ex" style="padding:0;border:0">${tool(e.name,t)}</div>`;
+ return ''}
+function check(ex,e,t,i){
+ let ok=0,n=0;
+ if(['match','label'].includes(e.type))$$('.row',ex).forEach(r=>{n++;const g=$('select',r).value===r.dataset.a;ok+=g;r.className='row '+(g?'ok':'no')});
+ if(['sort','tf'].includes(e.type))$$('.row',ex).forEach(r=>{n++;const p=$('.chip.on',r),g=p&&p.dataset.pick===r.dataset.a;ok+=!!g;r.className='row '+(g?'ok':'no')});
+ if(e.type==='gap')$$('.gap',ex).forEach(r=>{n++;const g=norm($('input',r).value)===norm(r.dataset.a);ok+=g;r.className='gap '+(g?'ok':'no')});
+ if(e.type==='translit')$$('.row',ex).forEach(r=>{n++;const v=norm($('input',r).value),g=r.dataset.a.split('|').some(a=>norm(a)===v);ok+=g;r.className='row '+(g?'ok':'no')});
+ if(e.type==='order')$$('.ord li',ex).forEach((li,j)=>{n++;const g=+li.dataset.a===j;ok+=g;li.className=g?'ok':'no'});
+ const r=$('#res'+i,ex);r.textContent=`${ok} out of ${n}`+(ok===n?' – all correct!':'. Fix the red ones and check again.');r.className='res'+(ok===n?' good':'');
+ if(ok===n){S.done[t.id+':p'+i]=1;save()}}
+
+/* letter drill */
+function letterDrill(){const box=$('#ldq');if(!box)return;let sc=+box.dataset.sc||0,tot=+box.dataset.t||0;
+ const l=L[Math.floor(Math.random()*24)],mode=Math.random()<.5,opts=shuf([l,...shuf(L.filter(x=>x!==l)).slice(0,3)]);
+ box.innerHTML=`<p class="f" style="font-size:22px;margin:0 0 10px">${mode?`Which letter is called <b>${l[2]}</b>?`:`What is the name of <span class="gr" style="font-size:44px">${l[0]} ${l[1]}</span>?`}</p><div class="opts">${opts.map(o=>`<button class="opt ${mode?'gr':''}" data-ok="${o===l?1:0}" style="${mode?'font-size:30px':''}">${mode?o[0]+' '+o[1]:o[2]}</button>`).join('')}</div><p class="res">Score: ${sc} / ${tot}</p>`;
+ $$('.opt',box).forEach(b=>b.onclick=()=>{if(box.dataset.lock)return;box.dataset.lock=1;const g=b.dataset.ok==='1';b.classList.add(g?'ok':'no');$$('.opt',box).forEach(x=>x.dataset.ok==='1'&&x.classList.add('ok'));box.dataset.sc=sc+g;box.dataset.t=tot+1;setTimeout(()=>{delete box.dataset.lock;letterDrill()},g?700:1600)})}
+
+/* ---------- THINK ---------- */
+function think(x,t,i){const k=`${t.id}:t${i}`,help=x.help?`<p class="help">${esc(x.help)}</p>`:'';
+ const box=(kk,ph='Explain your answer: I think... because...')=>`<textarea data-k="${kk}" aria-label="Your answer" placeholder="${ph}">${esc(ans(kk))}</textarea>`;
+ if(x.k==='big')return `<div class="think big"><span class="tag" style="background:#fff;color:var(--c)">The big question</span><h3>${esc(x.q)}</h3>${help}<ul>${x.starters.map(s=>`<li>${esc(s)}</li>`).join('')}</ul><span class="inbook">Write your paragraph in your exercise book</span></div>`;
+ let mid='';
+ if(x.k==='pick'||x.k==='judge'&&0)mid=`<div class="chips" data-pk="${k}">${x.opts.map(o=>`<button class="chip ${ans(k+':c')===o?'on':''}" data-opt="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
+ if(x.k==='scale')mid=`<div class="scale"><span>${esc(x.l)}</span><input type="range" min="0" max="10" value="${ans(k+':s')||5}" data-sk="${k}:s" aria-label="${esc(x.l)} to ${esc(x.r)}"><span>${esc(x.r)}</span></div>`;
+ if(x.k==='agree'||x.k==='judge'){const A=x.k==='agree'?['Agree','Disagree']:['Fair','Unfair'];mid=x.items.map((s,j)=>`<div class="agree"><span>${j+1}. ${esc(s)}</span><div class="chips" data-pk="${k}:${j}">${A.map(o=>`<button class="chip ${ans(k+':'+j+':c')===o?'on':''}" data-opt="${o}">${o}</button>`).join('')}</div></div>`).join('')}
+ if(x.k==='rank')mid=`<ol class="ord" data-rk="${k}">${(ans(k+':r')?JSON.parse(ans(k+':r')):x.items).map(s=>`<li><button class="ib" data-mv="-1" aria-label="Move up">↑</button><button class="ib" data-mv="1" aria-label="Move down">↓</button><span>${esc(s)}</span></li>`).join('')}</ol>`;
+ return `<div class="think"><h3>${esc(x.q)}</h3>${help}${mid}<div style="margin-top:10px">${box(k)}</div></div>`}
+
+/* ---------- QUIZ ---------- */
+function pool(t){const q=(t.quiz.q||[]).map(a=>({q:a[0],a:a[1],w:a.slice(2)}));
+ if(t.quiz.gods){const gs=t.quiz.gods,all=Object.keys(G);gs.forEach(n=>{const g=G[n],o=all.filter(x=>x!==n);
+  q.push({q:`What is the Roman name of ${n}?`,a:g.roman,w:shuf(o.map(x=>G[x].roman).filter(r=>r!==g.roman)).slice(0,3)});
+  q.push({q:`${n} was god or goddess of…`,a:g.of,w:shuf(o).slice(0,3).map(x=>G[x].of)});
+  q.push({q:`Which god has these symbols: ${g.sym}?`,a:n,w:shuf(o).slice(0,3)})})}
+ if(t.quiz.alpha)L.forEach(l=>{const o=shuf(L.filter(x=>x!==l)).slice(0,3);q.push({q:`What is the name of the letter ${l[0]} ${l[1]}?`,a:l[2],w:o.map(x=>x[2])});q.push({q:`Which English letter or sound does ${l[1].split(' ')[0]} usually make?`,a:l[4],w:o.map(x=>x[4]).filter(v=>v!==l[4])})});
+ return q.map(x=>Object.assign(x,{tid:t.id}))}
+let QZ=null;
+function quizStart(qs,n,key,el){QZ={qs:shuf(qs).slice(0,n),i:0,sc:0,key,el};quizShow()}
+function quizShow(){const z=QZ,el=z.el;if(z.i>=z.qs.length){const pc=Math.round(z.sc/z.qs.length*100);if(z.key){S.quiz[z.key]=Math.max(S.quiz[z.key]||0,pc);save()}
+  el.innerHTML=`<div class="qcard"><p class="f" style="font-size:22px;margin:0">Your score</p><div class="score">${z.sc} / ${z.qs.length}</div><p>${pc}%${z.key?` · your best for this topic: ${S.quiz[z.key]}%`:''}</p><div class="bar"><button class="btn" data-again>Try again</button></div></div>`;
+  $('[data-again]',el).onclick=()=>quizSetup(el,z.key,z.src);return}
+ const q=z.qs[z.i],opts=shuf([q.a,...q.w.slice(0,3)]),tt=T.find(x=>x.id===q.tid);
+ el.innerHTML=`<div class="qcard" style="--c:${tt.col}"><div class="qprog"><i style="width:${z.i/z.qs.length*100}%"></i></div><p class="note">Question ${z.i+1} of ${z.qs.length} · Score ${z.sc}${z.key?'':' · '+esc(tt.title)}</p><h3>${esc(q.q)}</h3><div class="opts">${opts.map(o=>`<button class="opt" data-ok="${o===q.a?1:0}">${esc(o)}</button>`).join('')}</div><div class="bar" style="margin-top:14px" id="qnext"></div></div>`;
+ $$('.opt',el).forEach(b=>b.onclick=()=>{if(el.dataset.lock)return;el.dataset.lock=1;const g=b.dataset.ok==='1';if(g)z.sc++;b.classList.add(g?'ok':'no');$$('.opt',el).forEach(x=>x.dataset.ok==='1'&&x.classList.add('ok'));
+  $('#qnext',el).innerHTML=`<button class="btn">${z.i+1<z.qs.length?'Next question':'See my score'}</button>`;$('#qnext button',el).onclick=()=>{delete el.dataset.lock;z.i++;quizShow()};$('#qnext button',el).focus()})}
+function quizSetup(el,key,src){const qs=src();const total=qs.length;
+ el.innerHTML=`<div class="qcard"><h3 style="margin-top:0">How many questions?</h3><div class="lenpick">${[10,20,30].filter(n=>n<total).map(n=>`<button class="chip" data-n="${n}">${n}</button>`).join('')}<button class="chip on" data-n="${total}">All ${total}</button></div><button class="btn" data-go>Start the quiz</button>${key&&S.quiz[key]!=null?`<p class="note">Your best score so far: ${S.quiz[key]}%</p>`:''}</div>`;
+ let n=total;$$('[data-n]',el).forEach(b=>b.onclick=()=>{$$('[data-n]',el).forEach(x=>x.classList.remove('on'));b.classList.add('on');n=+b.dataset.n});
+ $('[data-go]',el).onclick=()=>{quizStart(src(),n,key,el);QZ.src=src}}
+
+/* ---------- TOPIC VIEW ---------- */
+const TABS=[['learn','Learn'],['words','Key words'],['think','Stop and think'],['practise','Practise'],['quiz','Quiz'],['extend','Extension']];
+function topic(t,tab){
+ let body='';
+ if(tab==='learn')body=`<p class="intro">${esc(t.intro)}</p>`+t.learn.map((b,i)=>block(b,t,i)).join('');
+ if(tab==='words')body=`<div class="bar"><button class="btn sm ghost" data-hidew>Hide the meanings to test yourself</button></div><div class="words">${t.words.map(([w,m])=>`<div class="word"><b>${esc(w)}</b><p style="margin:2px 0 0">${esc(m)}</p></div>`).join('')}</div>`;
+ if(tab==='think')body=`<p class="intro">Talk it over with a partner first. Then write your answer. Every answer needs a reason: use the word <b>because</b>.</p>`+t.think.map((x,i)=>think(x,t,i)).join('');
+ if(tab==='practise')body=t.practise.map((e,i)=>exercise(e,t,i)).join('');
+ if(tab==='quiz')body=`<div class="quiz" id="qz"></div>`;
+ if(tab==='extend')body=`<p class="intro">Finished early? Do as many of these as you can.</p><div class="ext">${t.extend.map((x,i)=>`<div class="fact"><b>${i+1}. ${esc(x.h)}</b><p>${esc(x.p)}</p></div>`).join('')}</div>`;
+ const idx=T.indexOf(t),prev=T[idx-1],next=T[idx+1];
+ return `<div style="--c:${t.col}"><section class="thead band"><div class="wrap"><span class="ic">${icon(t.icon)}</span><div class="txt"><h1>${esc(t.title)}</h1><p class="sub">${esc(t.sub)}</p></div><button class="btn" data-teach>Teach mode</button></div></section>
+ <nav class="tabs" aria-label="Topic sections"><div class="wrap" style="padding-inline:max(5vw,16px)">${TABS.map(([k,n])=>`<button class="${k===tab?'on':''}" data-tab="${k}">${n}</button>`).join('')}</div></nav>
+ <section class="band"><div class="wrap">${body}<div class="bar" style="margin-top:28px;justify-content:space-between">${prev?`<a class="btn ghost" href="#${prev.id}">← ${esc(prev.title)}</a>`:'<span></span>'}${next?`<a class="btn ghost" href="#${next.id}">${esc(next.title)} →</a>`:''}</div></div></section></div>`}
+
+/* ---------- TEACH MODE ---------- */
+function slidesFor(t){const s=[];s.push({h:t.title,html:`<p>${esc(t.intro)}</p>`,pn:'Year 7 Classics'});
+ t.learn.forEach(b=>{
+  if(b.t==='part')s.push({pn:`PART ${b.n} OF ${b.of}`,h:b.h,html:`<ul>${b.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${b.kw?`<div class="kw"><small>Key word</small><b>${esc(b.kw[0])}</b>${esc(b.kw[1])}</div>`:''}`});
+  else if(b.t==='gods')b.names.forEach(n=>{const g=G[n];s.push({pn:g.el.toUpperCase(),h:n,html:`<p><b>Roman name:</b> ${g.roman}</p><p><b>God or goddess of:</b> ${g.of}</p><p><b>Symbols:</b> ${g.sym}</p><p><b>Key fact:</b> ${g.fact}</p>`})});
+  else if(b.t==='facts')for(let i=0;i<b.items.length;i+=3)s.push({h:b.h||t.title,html:`<ul>${b.items.slice(i,i+3).map(([a,c])=>`<li><b>${esc(a)}:</b> ${esc(c)}</li>`).join('')}</ul>`});
+  else if(b.t==='read')b.paras.forEach((p,i)=>s.push({pn:`Paragraph ${i+1}`,h:b.h,html:`<p>${p}</p>`}));
+  else if(b.t==='alpha')L.forEach((l,i)=>s.push({pn:`Letter ${i+1} of 24`,h:l[2],html:`<div class="gr">${l[0]} ${l[1]}</div><p style="text-align:center">Sound: /${l[3]}/ · English letter: ${l[4]}</p>`}));
+  else if(b.t==='timeline')s.push({h:b.h||'Timeline',html:`<ul>${b.items.map(([a,c])=>`<li><b>${esc(a)}:</b> ${esc(c)}</li>`).join('')}</ul>`});
+  else if(b.t==='table')s.push({h:b.h,html:`<table class="t">${b.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table>`});
+  else if(b.t==='theatre')s.push({h:'The theatre building',html:theatreSvg(false)});
+  else if(b.t==='html'||b.t==='tool')s.push({h:b.h||t.title,html:b.t==='html'?b.html:tool(b.name,t),live:b.t==='tool'?b.name:null});
+ });
+ t.think.forEach(x=>{const o=x.opts||(x.k==='scale'?[x.l,'In between',x.r]:x.k==='agree'?null:null);
+  if(x.k==='agree'||x.k==='judge'){const A=x.k==='agree'?['Agree','Disagree']:['Fair','Unfair'];x.items.forEach(it=>s.push({pn:'STOP AND THINK',h:it,html:`<div class="vote">${A.map(a=>`<button>${a}<i>0</i></button>`).join('')}</div>`}));return}
+  s.push({pn:x.k==='big'?'THE BIG QUESTION':'STOP AND THINK',h:x.q,html:(x.help?`<p>${esc(x.help)}</p>`:'')+(x.starters?`<ul>${x.starters.map(z=>`<li>${esc(z)}</li>`).join('')}</ul>`:'')+(x.items&&x.k==='rank'?`<ul>${x.items.map(z=>`<li>${esc(z)}</li>`).join('')}</ul>`:'')+(o?`<div class="vote">${o.map(a=>`<button>${esc(a)}<i>0</i></button>`).join('')}</div>`:'')})});
+ s.push({pn:'PLENARY',h:'Exit ticket: 3, 2, 1',html:'<ul><li><b>3</b> things you learned today</li><li><b>2</b> links to other myths or topics</li><li><b>1</b> question you still have</li></ul>'});
+ return s}
+let TM=null;
+function teach(t){TM={s:slidesFor(t),i:0,t};const d=document.createElement('div');d.className='teach';d.style.setProperty('--c',t.col);d.setAttribute('role','dialog');d.setAttribute('aria-label','Teach mode');document.body.appendChild(d);TM.d=d;drawSlide();
+ d.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.tm==='x')closeTeach();else if(b.dataset.tm)go(+b.dataset.tm);else if(b.closest('.vote')){const i=$('i',b);i.textContent=+i.textContent+1}});
+ try{d.requestFullscreen&&d.requestFullscreen().catch(()=>{})}catch(e){}}
+function drawSlide(){const{s,i,d,t}=TM,x=s[i];d.innerHTML=`<div class="tbar"><span>${esc(t.title)} · ${i+1} / ${s.length}</span><button class="tb" data-tm="-1">← Back</button><button class="tb" data-tm="1">Next →</button><button class="tb" data-tm="x">Close</button></div><div class="slide"><div class="sl">${x.pn?`<div class="pn">${esc(x.pn)}</div>`:''}<h2>${esc(x.h)}</h2>${x.html}</div></div><div class="tdots">${s.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div>`;if(x.live)wireTools(d)}
+function go(n){TM.i=Math.max(0,Math.min(TM.s.length-1,TM.i+n));drawSlide()}
+function closeTeach(){if(!TM)return;TM.d.remove();TM=null;try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}}
+document.addEventListener('keydown',e=>{if(!TM||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(-1)}if(e.key==='Escape')closeTeach()});
+
+/* ---------- OTHER VIEWS ---------- */
+function bigquiz(){return `<section class="band" style="background:var(--sea);color:#fff"><div class="wrap"><h1 style="font-size:clamp(32px,5vw,48px)">The big quiz</h1><p style="font-size:18px;margin:8px 0 0">Mix questions from any topics. Choose the topics, then the number of questions.</p></div></section><section class="band"><div class="wrap"><div class="chips" id="bqt" style="margin-bottom:16px">${T.map(t=>`<button class="chip on" data-t="${t.id}" style="--c:${t.col}">${esc(t.title)}</button>`).join('')}</div><div class="quiz" id="bq"></div></div></section>`}
+function progress(){const rows=T.map(t=>{const ks=exKeys(t),d=ks.filter(k=>S.done[k]).length;return `<tr><th><a href="#${t.id}" style="color:${t.col}">${esc(t.title)}</a></th><td>${d} / ${ks.length}</td><td>${S.quiz[t.id]!=null?S.quiz[t.id]+'%':'not yet'}</td><td>${stars(t)}</td></tr>`}).join('');
+ return `<section class="band" style="background:var(--sea);color:#fff"><div class="wrap"><h1 style="font-size:clamp(32px,5vw,48px)">My progress</h1><p style="font-size:18px;margin:8px 0 0">Your progress saves in this browser on this device.</p></div></section><section class="band"><div class="wrap"><div class="scroll"><table class="t"><thead><tr><th>Topic</th><th>Exercises completed</th><th>Best quiz score</th><th>Stars</th></tr></thead><tbody>${rows}</tbody></table></div>
+ ${copyBox()}<details class="tool" style="margin-top:24px"><summary class="f" style="font-size:20px;cursor:pointer">Moving to a new iPad (ask your teacher)</summary><p>Copy the code on the old iPad, then paste it into the box on the new iPad and press Restore.</p><div class="bar"><button class="btn" data-copy>Copy my backup code</button><span class="res" id="cpres"></span></div><textarea id="bk" style="min-height:90px" placeholder="Paste a backup code here"></textarea><div class="bar" style="margin-top:10px"><button class="btn ghost" data-restore>Restore from code</button><button class="btn ghost" data-wipe>Clear all my work</button><span class="res" id="rsres"></span></div></details></div></section>`}
+function allAnswers(){const out=[];T.forEach(t=>{const L2=[];const add=(q,v)=>{if(v&&String(v).trim())L2.push(q+'\n'+v)};
+ t.learn.forEach((b,bi)=>{if(b.t==='read')b.qs.forEach((q,i)=>add(b.h+': '+q[1],ans(`${t.id}:r${bi}:${i}`)))});
+ t.think.forEach((x,i)=>{const k=`${t.id}:t${i}`,c=ans(k+':c'),v=ans(k);add(x.q,c?c+(v?'. '+v:''):v)});
+ t.practise.forEach((e,i)=>{if(e.type==='write')e.qs.forEach((q,j)=>add(q,ans(`${t.id}:p${i}:${j}`)))});
+ if(t.id==='monsters'){for(let i=0;i<6;i++)add('My monster, question '+(i+1),ans('mon:'+i))}
+ if(L2.length)out.push(t.title.toUpperCase()+'\n\n'+L2.join('\n\n'))});return out.join('\n\n\n')}
+function copyBox(){return `<div class="tool" style="margin-top:24px"><h3>Copy all my answers</h3><p>Copies everything you have typed, ready to paste into a Google Doc or Google Classroom.</p><div class="bar"><button class="btn" data-copyall>Copy all my answers</button><span class="res" id="cares"></span></div><textarea id="caout" style="min-height:90px;display:none" readonly></textarea></div>`}
+function savePage(){return `<section class="band"><div class="wrap" style="max-width:760px"><h1 style="font-size:40px;margin-bottom:12px">How to save your work</h1><div class="cards" style="grid-template-columns:1fr"><div class="fact"><b>You do not need to do anything</b><p>Your work saves by itself on your iPad as you type. Your stars and quiz scores save too.</p></div><div class="fact"><b>Always use your own iPad and the same app</b><p>Open the site on your own iPad, in the same app (for example Safari) every time. Then your work will be there when you come back.</p></div><div class="fact"><b>Handing in your answers</b><p>Press the button below. It copies all your answers. Then paste them into a Google Doc or your Google Classroom task.</p></div></div>${copyBox()}</div></section>`}
+
+/* ---------- ROUTER AND EVENTS ---------- */
+const app=$('#app');let cur={};
+function route(){const h=decodeURIComponent(location.hash.slice(1))||'home';let v=h,t=null,tab='learn';
+ for(const x of T){if(h===x.id){t=x;break}if(h.startsWith(x.id+'-')&&TABS.some(z=>z[0]===h.slice(x.id.length+1))){t=x;tab=h.slice(x.id.length+1);break}}
+ closeTeach();
+ if(t){app.innerHTML=topic(t,tab);cur={t,tab}}
+ else if(v==='bigquiz'){app.innerHTML=bigquiz();cur={};const el=$('#bq');const src=()=>{const on=$$('#bqt .chip.on').map(b=>b.dataset.t);return T.filter(x=>on.includes(x.id)).flatMap(pool)};quizSetup(el,null,src);$$('#bqt .chip').forEach(b=>b.onclick=()=>{b.classList.toggle('on');if(!$$('#bqt .chip.on').length)b.classList.add('on');quizSetup(el,null,src)})}
+ else if(v==='progress'){app.innerHTML=progress();cur={}}
+ else if(v==='save'){app.innerHTML=savePage();cur={}}
+ else{app.innerHTML=home();cur={}}
+ const nv=t?'home':(['bigquiz','progress'].includes(v)?v:'home');$$('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===nv));
+ if(t&&tab==='quiz')quizSetup($('#qz'),t.id,()=>pool(t));
+ if(t&&tab==='practise')letterDrill();
+ wireTools(app);window.scrollTo(0,0)}
+function wireTools(r){
+ const gi=$('#gname',r);if(gi){let cap=false;const up=()=>{$('#gout',r).textContent=toGreek(gi.value||'',cap);ans('gname',gi.value)};gi.oninput=up;$$('[data-gcase]',r).forEach(b=>b.onclick=()=>{cap=b.dataset.gcase==='cap';$$('[data-gcase]',r).forEach(x=>x.classList.toggle('on',x===b));up()});up()}
+ const mp=$('#mp',r);if(mp){const ms=$('#ms',r);const up=()=>{const p=PRE[mp.value],s=SUF[ms.value];let nm=p[0]+s[0];nm=nm.replace(/([aeiou])([aeiou])/,'$1$2');$('#mname',r).textContent=nm[0].toUpperCase()+nm.slice(1);$('#mmean',r).textContent=`${p[0]}- means “${p[1]}” and -${s[0]} means “${s[1]}”.`;ans('mp',mp.value);ans('ms',ms.value)};mp.value=ans('mp')||0;ms.value=ans('ms')||0;mp.onchange=ms.onchange=up;up()}
+ if($('#vf',r)){const c={f:0,a:0};const up=()=>{$('#vf',r).textContent=c.f;$('#va',r).textContent=c.a;$('#vres',r).textContent=c.f+c.a?(c.f>c.a?'The proposal is passed.':c.a>c.f?'The proposal is rejected.':'It is a tie.'):''};$$('[data-v][data-d]',r).forEach(b=>b.onclick=()=>{c[b.dataset.v]=Math.max(0,c[b.dataset.v]+ +b.dataset.d);up()});const pr=$('#prop',r);pr.oninput=()=>ans('prop',pr.value)}
+ $$('[data-lot]',r).forEach(b=>b.onclick=()=>{const names=$('#lotnames',r).value.split('\n').map(s=>s.trim()).filter(Boolean);$('#lotout',r).textContent=names.length?shuf(names).slice(0,+b.dataset.lot).join(', '):'Type some names first.'})}
+app.addEventListener('input',e=>{const k=e.target.dataset.k;if(k)ans(k,e.target.value);const sk=e.target.dataset.sk;if(sk)ans(sk,e.target.value)});
+app.addEventListener('click',e=>{const dd=e.target.closest('.hide dd,.word.hid p');if(dd){dd.classList.toggle('show');return}const b=e.target.closest('button');if(!b)return;const t=cur.t;
+ if(b.dataset.tab){location.hash=t.id+(b.dataset.tab==='learn'?'':'-'+b.dataset.tab);return}
+ if(b.hasAttribute('data-teach')){teach(t);return}
+ if(b.hasAttribute('data-hidegods')){const on=b.classList.toggle('on');$$('.god dl',app).forEach(d=>d.classList.toggle('hide',on));b.textContent=on?'Show the details':'Hide the details to test yourself';return}
+ if(b.hasAttribute('data-hidew')){const on=b.classList.toggle('on');$$('.word',app).forEach(d=>d.classList.toggle('hid',on));b.textContent=on?'Show the meanings':'Hide the meanings to test yourself';return}
+ if(b.dataset.pick!==undefined){$$('.chip',b.parentNode).forEach(c=>c.classList.toggle('on',c===b));b.closest('.row').className='row';return}
+ if(b.dataset.opt!==undefined){const p=b.parentNode;$$('.chip',p).forEach(c=>c.classList.toggle('on',c===b));ans(p.dataset.pk+':c',b.dataset.opt);return}
+ if(b.dataset.mv){const li=b.closest('li'),ol=li.parentNode;if(b.dataset.mv==='-1'&&li.previousElementSibling)ol.insertBefore(li,li.previousElementSibling);else if(b.dataset.mv==='1'&&li.nextElementSibling)ol.insertBefore(li.nextElementSibling,li);$$('li',ol).forEach(x=>x.className='');if(ol.dataset.rk)ans(ol.dataset.rk+':r',JSON.stringify($$('li span',ol).map(s=>s.textContent)));b.focus();return}
+ if(b.dataset.check!==undefined){const i=+b.dataset.check;check(b.closest('.ex'),t.practise[i],t,i);return}
+ if(b.dataset.reset!==undefined){const i=+b.dataset.reset,ex=b.closest('.ex');ex.outerHTML=exercise(t.practise[i],t,i);return}
+ if(b.hasAttribute('data-copyall')){const txt=allAnswers(),o=$('#caout'),m=$('#cares');if(!txt){m.textContent='You have not typed any answers yet.';return}o.value=txt;(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>m.textContent='Copied. Now paste it into your Google Doc.',()=>{o.style.display='block';o.select();m.textContent='Select all the text in the box and copy it.'});return}
+ if(b.hasAttribute('data-copy')){let code='';try{code=btoa(unescape(encodeURIComponent(JSON.stringify(S))))}catch(x){}const bk=$('#bk');bk.value=code;bk.select();const m=$('#cpres');(navigator.clipboard?navigator.clipboard.writeText(code):Promise.reject()).then(()=>m.textContent='Copied.',()=>m.textContent='Select the code in the box and copy it.');return}
+ if(b.hasAttribute('data-restore')){try{const o=JSON.parse(decodeURIComponent(escape(atob($('#bk').value.trim()))));S=Object.assign({quiz:{},done:{},ans:{}},o);save();route();$('#rsres').textContent='Restored.'}catch(x){$('#rsres').textContent='That code did not work. Check you copied all of it.'}return}
+ if(b.hasAttribute('data-wipe')){if(b.dataset.sure){S={quiz:{},done:{},ans:{}};save();route()}else{b.dataset.sure=1;b.textContent='Click again to clear everything'}return}
+});
+window.addEventListener('hashchange',route);route();
+}
+</script>
+<footer class="foot"><div class="wrap">Year 7 Classics · The ancient Greeks. Dates use BCE and CE.</div></footer>
+</body>
+</html>
